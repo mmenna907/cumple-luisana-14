@@ -184,7 +184,7 @@ clasicos: { n: 'Ronda de clásicos', s: 'Clásicos', e: '🎲', help: 'Elegí un
 const DAYS = [
 ['☀️ Sábado · mediodía', [['conoce', 'Para romper el hielo después de las empanadas']]],
 ['🏊 Sábado · tarde', [['circuito@sab', 'Parejas de chicas, con cronómetro']]],
-['✨ Sábado · noche neon', [['cancion', 'Por equipos, con el pulsador'], ['quiz', 'Preguntas rápidas'], ['virales@sab', 'Ronda de chicas: bailes virales'], ['clasicos', 'Para la pijamada']]],
+['🌙 Sábado · noche', [['cancion', 'Por equipos, con el pulsador'], ['quiz', 'Preguntas rápidas'], ['virales@sab', 'Ronda de chicas: bailes virales'], ['clasicos', 'Para la pijamada']]],
 ['🍖 Domingo', [['virales@dom', 'Ronda con papás · jurado: Selva y Maxi'], ['circuito@dom', 'Parejas con chicos y papás'], ['espuma', '12 tarritos, juegan todos'], ['lb', 'Premiación final 🏆']]]
 ];
 const SCORED = ['conoce', 'circuito', 'cancion', 'quiz', 'virales', 'clasicos'];
@@ -240,7 +240,7 @@ function copyText(text) { (navigator.clipboard ? navigator.clipboard.writeText(t
 function gameText(g) { const sc = gameScores(g); return `${GAMES[g].e} ${GAMES[g].n}\n🎂 *Cumple 14 Luisana*\n\n` + ranking(sc).map((p, i) => `${medal(i)} ${p}: ${sc[p]} pts`).join('\n'); }
 function lbText() {
   const { all, t } = totals();
-  return `✨🎂 *CUMPLE 14 LUISANA* 🎂✨\n💜 Neon Glow Festival · Tabla de puntos\n\n` +
+  return `✨🎂 *CUMPLE 14 LUISANA* 🎂✨\n💜 Tabla de puntos\n\n` +
     ranking(t).map((p, i) => { const d = SCORED.filter(g => all[g][p]).map(g => `${GAMES[g].e} ${all[g][p]}`).join(' · '); return `${medal(i)} *${p}* — ${t[p]} pts${d ? '\n      ' + d : ''}`; }).join('\n\n') +
     `\n\n${SCORED.map(g => GAMES[g].e + ' ' + GAMES[g].s).join(' · ')}\n🔥 ¡Sigue la competencia!`;
 }
@@ -346,7 +346,7 @@ function playerText(p) {
 /* ================== VISTAS ================== */
 function vHome() {
   const { t } = totals(); const lead = ranking(t)[0];
-  let h = `<div class="card hero"><div class="glow">✨ NEON GLOW ✨</div><b>Cumple 14 de Luisana</b><div class="chips">${S.players.map(p => `<button class="chip" data-a="go" data-v="p:${esc(p)}">${esc(p)} · ${t[p]}</button>`).join('')}</div>${t[lead] ? `<p class="muted" style="margin:8px 0 0">Va ganando: <b>${esc(lead)}</b> 👑</p>` : ''}</div>`;
+  let h = `<div class="card hero"><div class="glow">✨ CUMPLE 14 DE LUISANA ✨</div><div class="chips">${S.players.map(p => `<button class="chip" data-a="go" data-v="p:${esc(p)}">${esc(p)} · ${t[p]}</button>`).join('')}</div>${t[lead] ? `<p class="muted" style="margin:8px 0 0">Va ganando: <b>${esc(lead)}</b> 👑</p>` : ''}</div>`;
   h += `<div class="row"><button class="btn alt" data-a="go" data-v="teams">👥 Equipos${S.teams.length ? ' (' + S.teams.length + ')' : ''}</button><button class="btn alt" data-a="go" data-v="lb">🏆 Tabla</button></div>`;
   DAYS.forEach(([d, items]) => {
     h += `<div class="day">${d}</div>`;
@@ -450,7 +450,7 @@ function vTeams() {
 
 function vLb() {
   const { all, t } = totals(), r = ranking(t);
-  let h = `<details class="card rules"><summary>📣 Para la premiación</summary><ol class="read"><li>Anunciá del último puesto al primero, despacito, para darle suspenso.</li><li>Antes del podio: "Y ahora… ¡las tres mejores del Neon Glow!"</li><li>Al final, mandá la tabla al grupo con el botón de WhatsApp.</li></ol></details><div class="card hero"><div class="glow" style="font-size:20px">🏆 TABLA GENERAL</div>${r.slice(0, 3).map((p, i) => `<div class="podium">${medal(i)} ${esc(p)} · ${t[p]}</div>`).join('')}</div>`;
+  let h = `<details class="card rules"><summary>📣 Para la premiación</summary><ol class="read"><li>Anunciá del último puesto al primero, despacito, para darle suspenso.</li><li>Antes del podio: "Y ahora… ¡las tres mejores del cumple!"</li><li>Al final, mandá la tabla al grupo con el botón de WhatsApp.</li></ol></details><div class="card hero"><div class="glow" style="font-size:20px">🏆 TABLA GENERAL</div>${r.slice(0, 3).map((p, i) => `<div class="podium">${medal(i)} ${esc(p)} · ${t[p]}</div>`).join('')}</div>`;
   h += `<div class="card" style="overflow-x:auto"><table><tr><th>#</th>${SCORED.map(g => `<th>${GAMES[g].e}</th>`).join('')}<th>Total</th></tr>${r.map((p, i) => `<tr><td><button class="lnk" data-a="go" data-v="p:${esc(p)}">${i + 1}. ${esc(p)} ›</button></td>${SCORED.map(g => `<td>${all[g][p]}</td>`).join('')}<td class="tot">${t[p]}</td></tr>`).join('')}</table><p class="muted">${SCORED.map(g => GAMES[g].e + ' ' + GAMES[g].s).join(' · ')}</p><p class="muted">👆 Tocá un nombre para ver en qué sumó cada punto.</p></div>`;
   return h + `<div class="row"><button class="btn wa" data-a="shareLb">📲 WhatsApp</button><button class="btn ghost" data-a="copyLb">📋 Copiar</button></div>`;
 }
@@ -522,7 +522,7 @@ const A = {
   copyLb() { copyText(lbText()); },
   sharePlayer(p) { shareText(playerText(p)); },
   mkteams(n) { n = Number(n); const p = shuffle(S.players); S.teams = [...Array(n)].map(() => []); p.forEach((x, i) => S.teams[i % n].push(x)); save(); render(); },
-  shareTeams() { shareText('👥 EQUIPOS · Neon Glow\n\n' + S.teams.map((t, k) => `${['🩷', '💚', '💙', '💛'][k]} ${teamName(k)}: ${t.join(', ')}`).join('\n')); },
+  shareTeams() { shareText('👥 EQUIPOS · Cumple 14 de Luisana\n\n' + S.teams.map((t, k) => `${['🩷', '💚', '💙', '💛'][k]} ${teamName(k)}: ${t.join(', ')}`).join('\n')); },
   cmode(v) { S.cmode = v; save(); render(); },
   vmode(v) { S.vmode = v; save(); render(); },
   mkpairs() {
@@ -544,7 +544,7 @@ const A = {
     S.vt[m] = vt; S.jury[m] = {}; const vi = shuffle([...VL(m).keys()]); S.viral[m] = {}; vt.forEach((_, k) => S.viral[m][k] = vi[k % vi.length] ?? 0);
     save(); render();
   },
-  shareTeam(k) { const m = S.vmode, v = VL(m)[S.viral[m][k]]; shareText(`📱 DESAFÍO DE VIRALES · Neon Glow\n\nGrupo ${Number(k) + 1}: ${S.vt[m][k].join(', ')}\nLes toca: ${v ? v.q : ''}${v && v.a ? '\n🎬 Ejemplo: ' + v.a : ''}\n\nTienen unos minutos para ensayar. Jurado: Selva y Maxi 🎬`); },
+  shareTeam(k) { const m = S.vmode, v = VL(m)[S.viral[m][k]]; shareText(`📱 DESAFÍO DE VIRALES · Cumple 14 de Luisana\n\nGrupo ${Number(k) + 1}: ${S.vt[m][k].join(', ')}\nLes toca: ${v ? v.q : ''}${v && v.a ? '\n🎬 Ejemplo: ' + v.a : ''}\n\nTienen unos minutos para ensayar. Jurado: Selva y Maxi 🎬`); },
   cnt(v, p) { const g = cur(); S.cnt[g][p] = (S.cnt[g][p] || 0) + Number(v); save(); render(); },
   word(v) { word = v === 'l' ? 'ABCDEFGHIJLMNOPRSTUV'[Math.floor(Math.random() * 20)] : WORDS[Math.floor(Math.random() * WORDS.length)]; render(); },
   swgo(k) {
