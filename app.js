@@ -1,0 +1,573 @@
+'use strict';
+/* ================== DATOS ================== */
+const KEY = 'cumple-luisana-v12';
+const GUESTS = ['Vale', 'Facu', 'Tomi', 'Bauti'];
+const PLAYERS = ['Aylin', 'Mía', 'Zari', 'Zoe', 'Delfi', 'Ori'];
+const TEAM = [{ n: 'Rosa', c: '#ff2bd6' }, { n: 'Verde', c: '#39ff14' }, { n: 'Azul', c: '#00e5ff' }, { n: 'Amarillo', c: '#fff200' }];
+
+const DEF = {
+conoce: `Decime 3 famosos con los que Luisana se casaría
+¿Cuál es su comida favorita?
+Decime 3 cosas que Luisana NUNCA comería
+¿Qué canción no puede dejar de escuchar últimamente?
+¿Cuál es su serie o película favorita?
+¿Quién es su cantante o artista favorito?
+¿A qué le tiene más miedo?
+¿Cuál es su color favorito?
+¿Qué app usa más en el celular?
+Si pudiera viajar a cualquier lugar del mundo, ¿a dónde iría?
+¿Cuál es su manía o costumbre más rara?
+¿Qué superpoder elegiría?
+¿Qué materia del cole odia más?
+¿Cuál es su emoji más usado?
+¿Qué es lo primero que hace al despertarse?
+¿Cuál es su golosina favorita?
+¿Qué le gustaría ser de grande?
+¿Con qué personaje de serie o peli se identifica?
+Decime 3 cosas que siempre tiene en la mochila o cartera
+¿Qué la hace enojar al toque?
+¿Qué haría si ganara un millón de dólares?
+Decime 3 palabras que la describan
+¿Dulce o salado? ¿Playa o montaña? ¿Perro o gato? (tiene que acertar las 3)
+¿Cuál fue el mejor regalo que recibió?
+¿Qué momento vergonzoso de Luisana se puede contar?`,
+quiz: `¿De qué país es Bad Bunny? | Puerto Rico
+¿En qué año ganó Argentina su tercer Mundial? | 2022 (Qatar)
+¿Cómo se llama el productor argentino famoso por sus "Music Sessions"? | Bizarrap
+¿Quién canta "Espresso"? | Sabrina Carpenter
+¿Qué cantante hizo la gira "The Eras Tour"? | Taylor Swift
+¿Cómo se llama la emoción naranja nueva de "Intensamente 2"? | Ansiedad
+¿Cómo se llama la escuela de magia de Harry Potter? | Hogwarts
+¿Qué princesa de Disney tiene el pelo larguísimo y mágico? | Rapunzel
+¿Cuántos planetas tiene el sistema solar? | 8
+¿Cuál es el planeta más grande del sistema solar? | Júpiter
+¿Cuál es el océano más grande del mundo? | Pacífico
+¿En qué país están las pirámides de Giza? | Egipto
+¿Cuál es la capital de Australia? | Canberra
+¿Qué idioma se habla en Brasil? | Portugués
+¿Cuál es el animal terrestre más rápido? | El guepardo (chita)
+¿Cuántos huesos tiene un adulto? | 206
+¿Cuántos lados tiene un hexágono? | 6
+¿Cuántas jugadoras tiene un equipo de fútbol en la cancha? | 11`,
+cancion: `Tini – Cupido | 4k1fm6YNsg8 | 8 | 48
+Tini & María Becerra – Miénteme | mmRBXjVENDQ | 5 | 40
+María Becerra – Automático | H0Gk2wGNtIk | 5 | 45
+Emilia – Cuatro Veinte | SG3dSWd5t6c | 5 | 45
+Lali – Disciplina | 84GLUqD3Qyc | 10 | 50
+Nicki Nicole – Wapo Traketero | 0wLrPWueUJI | 5 | 40
+Bizarrap & Shakira – Session #53 | CocEMWdc7Ck | 3 | 60
+Bizarrap & Quevedo – Quédate | A_g3lMcWVy0 | 3 | 45
+Karol G – Provenza | ca48oMV59LU | 5 | 50
+Bad Bunny – Tití Me Preguntó | Cr8K88UcO0s | 20 | 60
+Shakira – Waka Waka | dzsuE5ugxf4 | 10 | 60
+La Mosca – Muchachos | i4t1bGD-j9M | 0 | 10
+Taylor Swift – Shake It Off | nfWlot6h_JM | 5 | 40
+Sabrina Carpenter – Espresso | eVli-tstM5E | 5 | 40
+Rosé & Bruno Mars – APT. | ekr2nIex040 | 0 | 8
+Lady Gaga & Bruno Mars – Die With A Smile | kPa7bsKwL-c | 10 | 70
+Billie Eilish – Birds of a Feather | V9PVRfjEBTI | 5 | 50
+Miley Cyrus – Flowers | G7KNmW9a75Y | 5 | 50
+Olivia Rodrigo – Vampire | RlPNh_PBZb4 | 5 | 75
+Harry Styles – As It Was | H5v3kku4y6Q | 5 | 40`,
+virales: `🕺 De serios a fiesta: todos quietos en fila con cara seria hasta que explota "Everybody Dance Now" y se vuelven locos | https://vt.tiktok.com/ZSsAPvC7H/
+🤪 Esto es el descontrol: coreo grupal todos en bloque, copiando los pasos del video lo más exagerado posible | https://vt.tiktok.com/ZSsA5RwLG/
+🧍 Foto grupal que cobra vida: posan como estatuas y, cuando arranca la música, cada uno hace el paso más ridículo que pueda
+💃 Trend de "APT.": coreo grupal con los papás bailando con cara de muy serios | https://vt.tiktok.com/ZSsA58WbP/
+😏 Los pasos prohibidos: un papá se suelta con el baile "sensual" más exagerado y ridículo, y el resto del grupo reacciona | https://vt.tiktok.com/ZSsAPwW6f/
+⚽ Recrear en cámara lenta el penal de Montiel y el festejo del Mundial
+🚢 La escena de Titanic en la proa… con un papá haciendo de Rose
+📺 Publicidad trucha: vender un producto inventado como en la tele
+👠 Desfile de moda con la ropa de los papás
+😭 Lip sync de novela: pelea dramática, llanto y reconciliación`,
+viralesSab: `💃 Trend "Acelerada": coreo en grupo copiando el video paso por paso | https://vt.tiktok.com/ZSsA5f5A7/
+🔥 Coreo de "Hot To Go!" (Chappell Roan)
+🖤 Baile de Merlina / Wednesday (Bloody Mary – Lady Gaga)
+☕ Trend de "Espresso" (Sabrina Carpenter)
+💘 Coreo de "Cupido" (Tini)`,
+circuito: `🏃 Zigzag entre botellas, ida y vuelta
+🪢 10 saltos de soga (o 10 saltos con palmas arriba)
+🥄 Llevar un limón en una cuchara hasta el cono (si se cae, vuelve a empezar la estación)
+🎯 Embocar 3 pelotitas en un balde desde 2 metros
+🎈 Llevar un globo entre las rodillas hasta la línea
+🥤 Armar una torre de 6 vasos y desarmarla
+🐸 Saltos de rana hasta la línea
+💦 Llenar una botella con una esponja mojada en la pileta`
+};
+const WORDS = ['Messi', 'Taylor Swift', 'Shrek', 'Barbie', 'Harry Potter', 'Spider-Man', 'Elsa (Frozen)', 'Bad Bunny', 'Tini', 'Stitch', 'Merlina', 'Un Minion', 'Bob Esponja', 'Moana', 'Dibu Martínez', 'Shakira', 'Pikachu', 'La Sirenita', 'Un dinosaurio', 'Una influencer haciendo un unboxing', 'Alguien que pisó un Lego', 'Grabar un TikTok', 'Sacarse una selfie', 'Perder el colectivo', 'Cocinar una pizza', 'Un gato tirando cosas de la mesa', 'Hacer un asado', 'Una profe enojada', 'Bailar en una fiesta de 15', 'Dormirse en clase', 'Ir al dentista', 'Surfear', 'Un pingüino', 'Ser modelo en una pasarela', 'Tirarse a la pileta', 'Una guerra de espuma'];
+const CLASSICS = [
+['🙊 Mímica por equipos', 'Una del equipo actúa lo que le muestro en el celular, sin hablar ni hacer ruidos. Su equipo tiene 1 minuto para adivinar. Si aciertan, suman 1 punto la que actuó y 1 punto la que adivinó.'],
+['🤔 ¿Quién soy?', 'Una se pone el celular en la frente sin mirarlo: ahí aparece un personaje. Solo puede hacer preguntas que se respondan con sí o no. Si lo adivina con menos de 10 preguntas, suma 2 puntos.'],
+['🧊 Estatuas', 'Mientras suena la música, bailan. Cuando se corta, quedan quietas como estatuas. La que se mueve queda afuera. La última en pie suma 2 puntos.'],
+['🪑 Sillas musicales', 'Hay una silla menos que jugadoras. Bailan alrededor y, cuando se corta la música, cada una se tiene que sentar. La que queda parada sale y sacamos otra silla. La ganadora suma 3 puntos y la segunda, 1.'],
+['✍️ Stop', 'Digo una letra. Cada una escribe una palabra que empiece con esa letra en cada categoría: nombre, país, animal, comida, cantante, serie o peli, cosa y color. La primera que termina grita "¡Stop!" y todas dejan de escribir. Respuesta que nadie más puso: 2 puntos. Repetida: 1 punto.'],
+['🔥 Papa caliente', 'Se pasan este objeto mientras suena la música. Cuando se corta, la que lo tiene responde una pregunta. Si acierta, suma 1 punto.'],
+['😜 Adiviná con emojis', 'Mando al grupo de WhatsApp una canción o una peli escrita con emojis. La primera que responde bien suma 1 punto.'],
+['📞 Teléfono descompuesto', 'Le digo una frase al oído a la primera y se la van pasando en secreto, una por una. La última la dice en voz alta. Si llega igual, todas suman 1 punto.'],
+['🙋 Yo nunca nunca', 'Levanten 5 dedos. Por turno, cada una dice algo que nunca hizo, por ejemplo: "Yo nunca me dormí en clase". La que sí lo hizo baja un dedo. La última con dedos levantados suma 2 puntos.'],
+['🎯 Verdad o reto', 'Por turno, cada una elige verdad o reto. Verdad: responde con sinceridad una pregunta. Reto: cumple un desafío cortito, como cantar, imitar a alguien o bailar 10 segundos. Si lo cumple, suma 1 punto.']
+];
+const RULES = {
+conoce: {
+  leer: ['Este juego es para ver quién conoce más a Luisana.',
+    'Les voy a hacer preguntas sobre ella, de a una y por turno.',
+    'Cuando les toque, respondan en voz alta. Luisana es la jueza: si la respuesta está bien, levanta el pulgar 👍. Si está mal, lo baja 👎.',
+    'Respuesta correcta: suman 1 punto. Respuesta incorrecta: restan 1 punto. ¡Piénsenlo bien antes de contestar!',
+    'Si la pregunta pide 3 cosas, tienen que acertar las 3.'],
+  app: 'Arriba dice a quién le toca. Marcá 👍 o 👎 según lo que diga Luisana y tocá Siguiente.' },
+circuito_sab: {
+  leer: ['Llegó el circuito de coordinación. Se juega en parejas.',
+    'Es una posta: sale una de la pareja, hace todas las estaciones en orden, vuelve y le choca la mano a su compañera. Ahí sale la compañera y hace lo mismo.',
+    'El tiempo corre desde que sale la primera hasta que llega la segunda.',
+    'Si se saltean una estación o hacen trampa, es falta y les suma 5 segundos.',
+    'Gana la pareja más rápida. Puntos para cada una: primer puesto 5, segundo 3, tercero 2.',
+    'Ahora les muestro las estaciones.'],
+  app: 'Leé las estaciones en voz alta (están abajo). Tocá Largar cuando sale la primera y Llegó cuando termina la segunda. Cada falta: +5.',
+  need: 'Botellas, soga, cuchara y limón, pelotitas y balde, globos, vasos y una esponja (o lo que pidan las estaciones del video de Selva).' },
+circuito_dom: {
+  leer: ['¡Revancha del circuito! Ahora juegan todos: chicas, chicos y papás, en parejas mezcladas.',
+    'Mismas reglas: es una posta. Sale uno, hace todas las estaciones, vuelve y le choca la mano a su compañero, que sale a hacer lo mismo.',
+    'Saltearse una estación es falta y suma 5 segundos.',
+    'Esta vez es para divertirse: no suma a la tabla de las chicas, pero el ranking del domingo queda para la historia. Papás, no se lesionen 😅.'],
+  app: 'Igual que el sábado: Largar, Llegó y +5 por falta. El ranking se manda por WhatsApp con Compartir.' },
+cancion: {
+  leer: ['Juego de adivinar la canción, por equipos.',
+    'Voy a poner 10 segundos de un tema. Apenas lo reconozcan, aprieten el pulsador.',
+    'El equipo que aprieta primero tiene 5 segundos para decir el nombre del tema o cantarlo.',
+    'Si aciertan, cada integrante del equipo suma 1 punto.',
+    'Si se equivocan, cada una resta 1 punto y el otro equipo puede intentar. Así que no aprieten de nervios 😉.',
+    'Si nadie lo saca, les pongo el estribillo como ayuda.'],
+  app: '▶ 10 s: suena y corta sola. Cuando aprietan el pulsador, tocá 🎤 5 s. Después marcá el equipo: ✅ pasa solo al tema siguiente; ❌ le da la chance al otro equipo. 🎶 pone el estribillo.' },
+quiz: {
+  leer: ['Quiz de preguntas rápidas.',
+    'Les leo una pregunta y cada una escribe su respuesta en un papelito, sin mirar a las demás.',
+    'Cuando digo "¡Tiempo!", muestran todas su papelito a la vez.',
+    'Cada respuesta correcta suma 1 punto. Las incorrectas no restan.'],
+  app: 'Leé la pregunta, dales unos segundos y tocá Ver respuesta. Marcá ✅ a las que acertaron.',
+  need: 'Papelitos y lapiceras para cada una.' },
+virales_sab: {
+  leer: ['Desafío de virales, versión chicas.',
+    'Las voy a dividir en grupos. A cada grupo le mando por WhatsApp un baile viral con el video de ejemplo.',
+    'Tienen unos minutos para ensayarlo y después lo bailan delante de todos.',
+    'El jurado son Selva y Maxi. Cada uno pone una nota del 1 al 10.',
+    'Se fijan en que salga igual al video, que estén sincronizadas y en la actitud. ¡Cuanto más se lo crean, mejor!',
+    'Cada integrante del grupo suma a la tabla el promedio de las dos notas.'],
+  app: 'Armá los grupos, mandá la consigna con el botón de WhatsApp, largá el timer de ensayo y cargá las notas de Selva y Maxi.' },
+virales_dom: {
+  leer: ['Desafío de virales, versión familia. Grupos mezclados: chicas, chicos y papás. Acá nadie se salva 😅.',
+    'Cada grupo recibe por WhatsApp un viral gracioso con su video de ejemplo.',
+    'Tienen unos minutos para ensayarlo y después lo actúan delante de todos.',
+    'Selva y Maxi son el jurado y ponen una nota del 1 al 10. Gana el grupo que más nos haga reír: vale exagerar, disfrazarse y hacer el ridículo.',
+    'Las chicas suman a la tabla el promedio de su grupo.'],
+  app: 'Armá los grupos, mandá la consigna por WhatsApp, largá el timer de ensayo y cargá las notas.' },
+clasicos: {
+  leer: ['Ronda de juegos clásicos para la pijamada.',
+    'Les explico cada juego antes de arrancar. En todos se pueden ganar puntos extra para la tabla.'],
+  app: 'Abrí el juego que elijas y leé su explicación. Usá el generador para la mímica, ¿Quién soy? y el Stop, y sumá los puntos con + y −.' },
+espuma: {
+  leer: ['¡Llegó la guerra de espuma! Juegan todos: chicas contra chicos y papás, 6 tarritos por bando.',
+    'Reglas de oro: nada a la cara ni a los ojos, y nadie tira cerca de la comida ni de la parrilla.',
+    'Primero, la ganadora de la tabla general tiene 5 segundos de ventaja: nadie le puede tirar.',
+    'Después, la cumpleañera elige a quién atacar primero.',
+    'Y cuando diga "¡Ya!", tienen 1 minuto de todos contra todos.',
+    'Antes de meterse a la pileta, se enjuagan con la manguera.'],
+  app: 'Usá los timers de abajo: 5 s de ventaja, 10 s para el blanco móvil (los papás cruzan el patio y las chicas los manchan) y 1 min libre.',
+  need: 'Los 12 tarritos, toallas y la manguera a mano.' }
+};
+const GAMES = {
+conoce: { n: '¿Cuánto conocés a Luisana?', s: 'Conoce', e: '💖', help: 'Le hacés la pregunta a la que le toca (o a todas). Luisana responde con 👍 o 👎. Correcta: +1. Incorrecta: −1.' },
+circuito: { n: 'Circuito de coordinación', s: 'Circuito', e: '🏃', help: 'Postas por parejas: sale una, hace todas las estaciones, vuelve y sale la compañera. Tocá "Largar" al arrancar y "Llegó" al terminar. Cada falta suma 5 s. El del sábado (chicas) suma a la tabla: 1.º 5, 2.º 3, 3.º 2, 4.º 1. El del domingo (con chicos y papás) es para divertirse y tiene su propio ranking.' },
+cancion: { n: 'Adiviná la canción', s: 'Canción', e: '🎵', help: 'Tocá ▶ y suenan 10 s. El equipo que aprieta primero el pulsador responde. ✅ suma +1 a cada integrante y pasa solo al tema siguiente. ❌ resta −1 y el otro equipo puede intentar (podés poner el estribillo).' },
+quiz: { n: 'Quiz', s: 'Quiz', e: '🧠', help: 'Leé la pregunta, tocá "Ver respuesta" y marcá quién acertó. Acierto: +1.' },
+virales: { n: 'Desafío de virales', s: 'Virales', e: '📱', help: 'Dos rondas. Sábado a la noche: grupos de chicas con bailes virales de su edad. Domingo: grupos mezclados con chicos y papás, con virales para hacer el ridículo. Cada grupo recibe la consigna y el video por WhatsApp, ensaya unos minutos y lo presenta. Selva y Maxi ponen nota del 1 al 10. Las chicas suman a la tabla el promedio de su grupo en cada ronda.' },
+clasicos: { n: 'Ronda de clásicos', s: 'Clásicos', e: '🎲', help: 'Elegí un juego de la lista y sumá o restá puntos a mano.' }
+};
+const DAYS = [
+['☀️ Sábado · mediodía', [['conoce', 'Para romper el hielo después de las empanadas']]],
+['🏊 Sábado · tarde', [['circuito@sab', 'Parejas de chicas, con cronómetro']]],
+['✨ Sábado · noche neon', [['cancion', 'Por equipos, con el pulsador'], ['quiz', 'Preguntas rápidas'], ['virales@sab', 'Ronda de chicas: bailes virales'], ['clasicos', 'Para la pijamada']]],
+['🍖 Domingo', [['virales@dom', 'Ronda con papás · jurado: Selva y Maxi'], ['circuito@dom', 'Parejas con chicos y papás'], ['espuma', '12 tarritos, juegan todos'], ['lb', 'Premiación final 🏆']]]
+];
+const SCORED = ['conoce', 'circuito', 'cancion', 'quiz', 'virales', 'clasicos'];
+
+/* ================== ESTADO ================== */
+function ytId(s) { s = (s || '').trim(); const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(s) ? s : ''); }
+function parseList(g, t) {
+  return t.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const p = l.split('|').map(x => x.trim());
+    if (g === 'cancion') { const st = Number(p[2]) || 0; return { q: p[0], id: ytId(p[1]), start: st, chorus: p[3] !== undefined && p[3] !== '' ? Number(p[3]) || 0 : st + 30 }; }
+    return p.length > 1 ? { q: p[0], a: p.slice(1).join(' | ') } : { q: p[0] };
+  });
+}
+function listText(g, arr) { return arr.map(x => g === 'cancion' ? [x.q, x.id, x.start, x.chorus].join(' | ') : (x.a ? x.q + ' | ' + x.a : x.q)).join('\n'); }
+function fresh() {
+  const lists = {}; for (const g in DEF) lists[g] = parseList(g, DEF[g]);
+  return { players: PLAYERS.slice(), guests: GUESTS.slice(), teams: [], lists, idx: { conoce: 0, quiz: 0, cancion: 0 }, marks: { conoce: {}, quiz: {}, cancion: {} }, cmode: 'sab', pairs: { sab: [], dom: [] }, race: { sab: {}, dom: {} }, vmode: 'sab', vt: { sab: [], dom: [] }, jury: { sab: {}, dom: {} }, viral: { sab: {}, dom: {} }, cnt: { clasicos: {} } };
+}
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.players ? s : null; } catch (e) { return null; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* sin almacenamiento: sigue en memoria */ } }
+let S = load() || fresh();
+let view = 'home', reveal = false, word = '', T = null, sw = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function toast(m) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 1800); }
+const teamName = k => TEAM[k].n;
+const dot = k => `<span class="dot" style="color:${TEAM[k].c}"></span>`;
+
+/* ================== PUNTAJES ================== */
+function zero() { const r = {}; S.players.forEach(p => r[p] = 0); return r; }
+function add(r, who, v) { (who || []).forEach(p => { if (p in r) r[p] += v; }); }
+function raceRank(m) { const R = S.race[m]; return Object.keys(R).filter(k => R[k].ms != null).sort((a, b) => raceTotal(m, a) - raceTotal(m, b)); }
+function raceTotal(m, k) { const x = S.race[m][k]; return x.ms + (x.pen || 0) * 5000; }
+const VL = m => S.lists[m === 'sab' ? 'viralesSab' : 'virales'];
+function juryPts(m, k) { const j = S.jury[m][k] || {}; const a = [j.s, j.m].filter(x => x !== undefined && x !== '').map(Number); return a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length * 10) / 10 : 0; }
+function gameScores(g) {
+  const r = zero();
+  if (g === 'conoce' || g === 'quiz') { const no = g === 'conoce' ? -1 : 0; for (const i in S.marks[g]) for (const p in S.marks[g][i]) if (p in r) r[p] += S.marks[g][i][p] === 'ok' ? 1 : no; }
+  else if (g === 'cancion') { for (const i in S.marks.cancion) for (const k in S.marks.cancion[i]) { const m = S.marks.cancion[i][k]; add(r, m.who, m.r === 'ok' ? 1 : -1); } }
+  else if (g === 'circuito') raceRank('sab').forEach((k, pos) => add(r, S.race.sab[k].who, [5, 3, 2, 1][pos] || 0));
+  else if (g === 'virales') { for (const m of ['sab', 'dom']) for (const k in S.jury[m]) add(r, S.jury[m][k].who, juryPts(m, k)); }
+  else if (S.cnt[g]) { for (const p in S.cnt[g]) if (p in r) r[p] += S.cnt[g][p]; }
+  for (const p in r) r[p] = Math.round(r[p] * 10) / 10;
+  return r;
+}
+function totals() { const all = {}; SCORED.forEach(g => all[g] = gameScores(g)); const t = {}; S.players.forEach(p => t[p] = Math.round(SCORED.reduce((s, g) => s + all[g][p], 0) * 10) / 10); return { all, t }; }
+const medal = i => ['🥇', '🥈', '🥉'][i] || (i + 1) + '.';
+const ranking = sc => S.players.slice().sort((a, b) => sc[b] - sc[a]);
+
+/* ================== COMPARTIR ================== */
+function shareText(text) { if (navigator.share) navigator.share({ text }).catch(() => {}); else location.href = 'https://wa.me/?text=' + encodeURIComponent(text); }
+function copyText(text) { (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast('Copiado ✔')).catch(() => prompt('Copiá el texto:', text)); }
+function gameText(g) { const sc = gameScores(g); return `${GAMES[g].e} ${GAMES[g].n}\n🎂 *Cumple 14 Luisana*\n\n` + ranking(sc).map((p, i) => `${medal(i)} ${p}: ${sc[p]} pts`).join('\n'); }
+function lbText() {
+  const { all, t } = totals();
+  return `✨🎂 *CUMPLE 14 LUISANA* 🎂✨\n💜 Neon Glow Festival · Tabla de puntos\n\n` +
+    ranking(t).map((p, i) => { const d = SCORED.filter(g => all[g][p]).map(g => `${GAMES[g].e} ${all[g][p]}`).join(' · '); return `${medal(i)} *${p}* — ${t[p]} pts${d ? '\n      ' + d : ''}`; }).join('\n\n') +
+    `\n\n${SCORED.map(g => GAMES[g].e + ' ' + GAMES[g].s).join(' · ')}\n🔥 ¡Sigue la competencia!`;
+}
+
+/* ================== TIMER ================== */
+let ac;
+function beep(f, d) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.35, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + d); o.start(); o.stop(ac.currentTime + d); } catch (e) { /* sin audio */ } }
+const fmt = s => s >= 60 ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : String(s);
+function startTimer(secs, label, onEnd) {
+  stopTimer(true);
+  const t0 = Date.now(); T = { secs, left: secs, label, done: false, onEnd, last: secs };
+  if (!onEnd) beep(520, .15);
+  paint();
+  T.iv = setInterval(() => {
+    const left = Math.max(0, secs - Math.floor((Date.now() - t0) / 1000));
+    if (left !== T.last && left > 0 && left <= 3 && !onEnd) beep(660, .12);
+    T.left = T.last = left;
+    if (left <= 0) { clearInterval(T.iv); T.done = true; if (onEnd) onEnd(); beep(990, .6); if (navigator.vibrate) navigator.vibrate([300, 100, 300]); }
+    paint();
+  }, 200);
+}
+function stopTimer(silent) { if (T) { clearInterval(T.iv); if (T.onEnd && !T.done) T.onEnd(); } T = null; if (!silent) paint(); }
+function paint() { const e = $('tnum'); if (!e) return; e.textContent = !T ? '–' : T.done ? '⏰ ¡Tiempo!' : fmt(T.left); e.style.fontSize = T && T.done ? '42px' : ''; $('tlab').textContent = T ? T.label : ''; }
+const timerBox = btns => `<div class="card timer"><div class="tnum" id="tnum">–</div><div class="tlab" id="tlab"></div><div class="row mt">${btns}<button class="btn ghost" data-a="stop" style="flex:0 0 60px">■</button></div></div>`;
+
+/* ================== YOUTUBE ================== */
+let P = null, ytReady = false, ytLoading = false, ytMsg = '', prep = { id: null, ready: false }, ytMode = 'idle';
+const ytErr = {};
+const curSong = () => S.lists.cancion[S.idx.cancion];
+function setYT(m) { ytMsg = m; const e = $('ytst'); if (e) e.textContent = m; }
+function ensureYT() {
+  if (ytLoading) return; ytLoading = true; setYT('⏳ Conectando con YouTube…');
+  window.onYouTubeIframeAPIReady = () => {
+    P = new YT.Player('yt', { width: '100%', height: '100%', playerVars: { playsinline: 1, controls: 0, disablekb: 1, rel: 0, fs: 0, iv_load_policy: 3 },
+      events: { onReady: () => { ytReady = true; preload(); }, onStateChange: onYTState, onError: onYTErr } });
+  };
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api';
+  s.onerror = () => { ytLoading = false; setYT('📵 Sin conexión con YouTube: usá el timer y poné el tema desde YT Music.'); };
+  document.head.appendChild(s);
+}
+function preload() {
+  const s = curSong(); if (!ytReady || !s) return;
+  if (!s.id) { setYT('Este tema no tiene video: usá el timer y YT Music.'); return; }
+  if (ytErr[s.id]) { onYTErr({ data: ytErr[s.id] }); return; }
+  if (prep.id === s.id && prep.ready) { setYT('✅ Listo para sonar'); return; }
+  prep = { id: s.id, ready: false }; ytMode = 'preload';
+  P.mute(); P.loadVideoById({ videoId: s.id, startSeconds: s.start }); setYT('⏳ Cargando el tema…');
+}
+function onYTState(e) {
+  if (ytMode === 'preload' && e.data === YT.PlayerState.PLAYING) { P.pauseVideo(); P.seekTo(curSong().start, true); prep.ready = true; ytMode = 'idle'; setYT('✅ Listo para sonar'); }
+}
+function onYTErr(e) {
+  const s = curSong(); if (s && s.id) ytErr[s.id] = e.data; ytMode = 'idle';
+  setYT(e.data === 101 || e.data === 150 || e.data === 153 ? '🚫 YouTube no deja reproducir este video acá. Cambiá el link en ✏️ o usá YT Music.' : '⚠️ No se pudo cargar el tema. Probá de nuevo o usá YT Music.');
+}
+function playFrom(sec, dur, label) {
+  const s = curSong();
+  if (!ytReady || !s || !s.id || ytErr[s.id]) { startTimer(dur, label); return; }
+  ytMode = 'play'; P.unMute(); P.setVolume(100); P.seekTo(sec, true); P.playVideo();
+  startTimer(dur, label, () => { if (P) P.pauseVideo(); ytMode = 'idle'; });
+}
+
+/* ================== HISTORIAL ================== */
+const sg = v => (v > 0 ? '+' : '') + v;
+function history(p) {
+  const H = {}; SCORED.forEach(g => H[g] = []);
+  const put = (g, txt, v) => H[g].push({ txt, v: Math.round(v * 10) / 10 });
+  for (const g of ['conoce', 'quiz']) {
+    Object.keys(S.marks[g]).map(Number).sort((a, b) => a - b).forEach(i => {
+      const r = S.marks[g][i][p]; if (!r) return; const it = S.lists[g][i];
+      put(g, `${r === 'ok' ? (g === 'conoce' ? '👍' : '✅') : (g === 'conoce' ? '👎' : '❌')} ${it ? it.q : 'Pregunta ' + (i + 1)}`, r === 'ok' ? 1 : (g === 'conoce' ? -1 : 0));
+    });
+  }
+  Object.keys(S.marks.cancion).map(Number).sort((a, b) => a - b).forEach(i => {
+    for (const k in S.marks.cancion[i]) { const m = S.marks.cancion[i][k]; if (!m.who.includes(p)) continue; const it = S.lists.cancion[i];
+      put('cancion', `${m.r === 'ok' ? '✅ Adivinó' : '❌ Erró'} "${it ? it.q : 'Tema ' + (i + 1)}" (equipo ${teamName(k)})`, m.r === 'ok' ? 1 : -1); }
+  });
+  raceRank('sab').forEach((k, pos) => { const x = S.race.sab[k]; if (!x.who.includes(p)) return;
+    put('circuito', `${medal(pos)} ${pos + 1}.º puesto con ${x.who.filter(y => y !== p).join(' y ') || 'su pareja'} (${fmtMs(raceTotal('sab', k))}${x.pen ? ', ' + x.pen + ' falta' + (x.pen > 1 ? 's' : '') : ''})`, [5, 3, 2, 1][pos] || 0); });
+  for (const m of ['sab', 'dom']) for (const k in S.jury[m]) { const j = S.jury[m][k]; if (!(j.who || []).includes(p)) continue; const v = VL(m)[S.viral[m][k]];
+    put('virales', `${m === 'sab' ? 'Sábado' : 'Domingo'}: ${v ? v.q.split(':')[0] : 'viral'} · Selva ${j.s || '–'}, Maxi ${j.m || '–'}`, juryPts(m, k)); }
+  const c = S.cnt.clasicos[p]; if (c) put('clasicos', 'Puntos de la ronda de clásicos', c);
+  return H;
+}
+function vPlayer(p) {
+  const { all, t } = totals(), pos = ranking(t).indexOf(p), H = history(p);
+  let h = `<div class="card hero"><div class="glow">${esc(p)}</div><div class="podium">${medal(pos)} ${t[p]} puntos</div><p class="muted">Va ${pos + 1}.ª de ${S.players.length}</p></div>`;
+  h += `<div class="card"><h2>Por juego</h2>${SCORED.map(g => `<div class="pl"><div class="n">${GAMES[g].e} ${GAMES[g].s}</div><div class="val">${all[g][p]}</div></div>`).join('')}</div>`;
+  SCORED.forEach(g => {
+    if (!H[g].length) return;
+    h += `<details class="card"><summary>${GAMES[g].e} ${GAMES[g].n} · ${all[g][p]} pts</summary>${H[g].map(x => `<div class="pl"><div class="n" style="font-weight:600;font-size:15px">${esc(x.txt)}</div><div class="val" style="font-size:16px">${sg(x.v)}</div></div>`).join('')}</details>`;
+  });
+  if (!SCORED.some(g => H[g].length)) h += `<div class="card"><p class="muted">Todavía no sumó puntos.</p></div>`;
+  return h + `<div class="row"><button class="btn wa" data-a="sharePlayer" data-v="${esc(p)}">📲 Mandar su detalle</button><button class="btn ghost" data-a="go" data-v="lb">🏆 Tabla</button></div>`;
+}
+function playerText(p) {
+  const { all, t } = totals(), pos = ranking(t).indexOf(p), H = history(p);
+  let s = `✨🎂 *CUMPLE 14 LUISANA* 🎂✨\n💜 Puntos de *${p}*: ${t[p]} (${pos + 1}.º puesto)\n`;
+  SCORED.forEach(g => { if (!H[g].length) return; s += `\n${GAMES[g].e} *${GAMES[g].n}*: ${all[g][p]}\n` + H[g].map(x => `   ${sg(x.v)}  ${x.txt}`).join('\n') + '\n'; });
+  return s;
+}
+
+/* ================== VISTAS ================== */
+function vHome() {
+  const { t } = totals(); const lead = ranking(t)[0];
+  let h = `<div class="card hero"><div class="glow">✨ NEON GLOW ✨</div><b>Cumple 14 de Luisana</b><div class="chips">${S.players.map(p => `<button class="chip" data-a="go" data-v="p:${esc(p)}">${esc(p)} · ${t[p]}</button>`).join('')}</div>${t[lead] ? `<p class="muted" style="margin:8px 0 0">Va ganando: <b>${esc(lead)}</b> 👑</p>` : ''}</div>`;
+  h += `<div class="row"><button class="btn alt" data-a="go" data-v="teams">👥 Equipos${S.teams.length ? ' (' + S.teams.length + ')' : ''}</button><button class="btn alt" data-a="go" data-v="lb">🏆 Tabla</button></div>`;
+  DAYS.forEach(([d, items]) => {
+    h += `<div class="day">${d}</div>`;
+    items.forEach(([gv, sub]) => { const g = gv.split('@')[0];
+      const e = g === 'espuma' ? '🫧' : g === 'lb' ? '🏆' : GAMES[g].e, n = g === 'espuma' ? 'Guerra de espuma' : g === 'lb' ? 'Premiación' : GAMES[g].n;
+      h += `<button class="game" data-a="go" data-v="${g === 'espuma' || g === 'lb' ? g : 'g:' + gv}"><span class="em">${e}</span><span><b>${n}</b><small>${sub}</small></span></button>`;
+    });
+  });
+  h += `<button class="btn ghost full mt" data-a="go" data-v="ajustes">⚙️ Jugadoras y ajustes</button>`;
+  return h;
+}
+const helpBox = (key, open) => { const r = RULES[key]; return `<details class="card rules"${open ? ' open' : ''}><summary>📣 Explicar el juego</summary><ol class="read">${r.leer.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${r.need ? `<p class="muted">🧺 <b>Necesitás:</b> ${esc(r.need)}</p>` : ''}<p class="muted">📱 <b>En la app:</b> ${esc(r.app)}</p></details>`; };
+const isFresh = g => !Object.keys(g === 'clasicos' ? S.cnt.clasicos : S.marks[g]).length;
+const needTeams = () => `<div class="card"><p>Primero armá los equipos.</p><button class="btn full" data-a="go" data-v="teams">👥 Armar equipos</button></div>`;
+const footer = (g, label) => `<div class="row"><button class="btn ghost" data-a="share" data-v="${g}">📲 Compartir</button>${label ? `<button class="btn ghost" data-a="go" data-v="edit:${g === 'virales' && S.vmode === 'sab' ? 'viralesSab' : g}">✏️ ${label}</button>` : ''}</div>`;
+const navBar = (i, n) => `<div class="sticky"><button class="btn ghost" data-a="nav" data-v="-1" ${i === 0 ? 'disabled' : ''}>‹ Anterior</button><button class="btn" data-a="nav" data-v="1" ${i === n - 1 ? 'disabled' : ''}>Siguiente ›</button></div>`;
+
+function vMarks(g) {
+  const L = S.lists[g]; if (!L.length) return `<div class="card">No hay preguntas.</div>` + footer(g, 'Cargar preguntas');
+  const i = S.idx[g] = Math.min(S.idx[g] || 0, L.length - 1), it = L[i], m = S.marks[g][i] || {}, sc = gameScores(g);
+  let h = helpBox(g, isFresh(g));
+  h += `<div class="card"><div class="counter"><span>Pregunta ${i + 1} de ${L.length}</span>${g === 'conoce' ? `<span class="turn">Le toca: ${esc(S.players[i % S.players.length])}</span>` : ''}</div><div class="q">${esc(it.q)}</div>
+  ${it.a ? (reveal ? `<div class="ans">✔ ${esc(it.a)}</div>` : `<button class="btn alt full mt" data-a="reveal">👀 Ver respuesta</button>`) : ''}</div>`;
+  h += `<div class="card">${S.players.map(p => `<div class="pl"><div class="n">${esc(p)}<small>${sc[p]} pts</small></div><button class="mk ok ${m[p] === 'ok' ? 'on' : ''}" data-a="mark" data-v="ok" data-p="${esc(p)}">${g === 'conoce' ? '👍' : '✅'}</button><button class="mk no ${m[p] === 'no' ? 'on' : ''}" data-a="mark" data-v="no" data-p="${esc(p)}">${g === 'conoce' ? '👎' : '❌'}</button></div>`).join('')}</div>`;
+  return h + footer(g, 'Editar preguntas') + navBar(i, L.length);
+}
+
+function vCancion() {
+  const L = S.lists.cancion; if (!S.teams.length) return helpBox('cancion', true) + needTeams();
+  if (!L.length) return `<div class="card">No hay temas.</div>` + footer('cancion', 'Cargar temas');
+  const i = S.idx.cancion = Math.min(S.idx.cancion || 0, L.length - 1), s = L[i], m = S.marks.cancion[i] || {}, sc = gameScores('cancion');
+  let h = helpBox('cancion', isFresh('cancion')) + `<div class="card"><div class="counter"><span>Tema ${i + 1} de ${L.length}</span><button class="btn ghost" style="min-height:36px;padding:4px 10px;font-size:14px" data-a="peek">👁 Ver/tapar video</button></div>
+  <div class="q">🎵 ${esc(s.q)}</div><p class="st" id="ytst">${esc(ytMsg)}</p></div>`;
+  h += timerBox(`<button class="btn big" data-a="play">▶ 10 s</button><button class="btn alt big" data-a="answer">🎤 5 s</button><button class="btn alt big" data-a="chorus">🎶 Estribillo</button>`);
+  h += `<div class="card"><h2>¿Qué equipo apretó?</h2>${S.teams.map((t, k) => `<div class="pl"><div class="n">${dot(k)}${teamName(k)}<small>${t.map(esc).join(', ')}</small></div><button class="mk ok ${m[k] && m[k].r === 'ok' ? 'on' : ''}" data-a="tmark" data-v="ok" data-p="${k}">✅</button><button class="mk no ${m[k] && m[k].r === 'no' ? 'on' : ''}" data-a="tmark" data-v="no" data-p="${k}">❌</button></div>`).join('')}</div>`;
+  h += `<details class="card"><summary>🎚️ Ajustar este tema (arranca en ${s.start} s · estribillo en ${s.chorus} s)</summary><p class="muted">Poné el tema con ▶ o 🎶 y tocá cuando suene la parte justa.</p><div class="row"><button class="btn alt" data-a="setmark" data-v="start">📍 Arranque acá</button><button class="btn alt" data-a="setmark" data-v="chorus">📍 Estribillo acá</button></div><div class="row mt"><button class="btn ghost" data-a="nudge" data-v="-5">−5 s</button><button class="btn ghost" data-a="nudge" data-v="5">+5 s</button></div><p class="muted">Los botones ±5 s mueven el arranque.</p></details>`;
+  h += `<div class="card"><h2>Puntos</h2>${ranking(sc).map(p => `<div class="pl"><div class="n">${esc(p)}</div><div class="val">${sc[p]}</div></div>`).join('')}</div>`;
+  return h + footer('cancion', 'Editar temas') + navBar(i, L.length);
+}
+
+const COL = ['#ff2bd6', '#39ff14', '#00e5ff', '#fff200', '#ff8c00', '#b04bff', '#ff4d6d', '#00ffa3', '#ffffff', '#7cc4ff'];
+const pdot = k => `<span class="dot" style="color:${COL[k % COL.length]}"></span>`;
+const shuffle = a => a.slice().sort(() => Math.random() - .5);
+function chunk2(a) { const out = []; for (let i = 0; i + 1 < a.length; i += 2) out.push([a[i], a[i + 1]]); return { out, left: a.length % 2 ? a[a.length - 1] : null }; }
+
+function vCircuito() {
+  const m = S.cmode, pairs = S.pairs[m], R = S.race[m], rank = raceRank(m);
+  let h = helpBox('circuito_' + m, !pairs.length);
+  h += `<div class="row" style="margin-bottom:12px"><button class="btn ${m === 'sab' ? '' : 'ghost'}" data-a="cmode" data-v="sab">☀️ Sábado · chicas</button><button class="btn ${m === 'dom' ? '' : 'ghost'}" data-a="cmode" data-v="dom">🍖 Domingo · todos</button></div>`;
+  h += `<details class="card"><summary>📍 Estaciones</summary>${S.lists.circuito.map((x, i) => `<p>${i + 1}. ${esc(x.q)}</p>`).join('')}<button class="btn ghost full" data-a="go" data-v="edit:circuito">✏️ Cambiar estaciones (las del video de Selva)</button></details>`;
+  h += `<div class="card timer"><div class="tnum" id="swn">${sw ? '' : '0:00.0'}</div><div class="tlab">${sw ? 'Corre: Pareja ' + (sw.k + 1) + (sw.m !== m ? ' (' + (sw.m === 'sab' ? 'sábado' : 'domingo') + ')' : '') : 'Cronómetro'}</div></div>`;
+  if (!pairs.length) {
+    h += `<div class="card"><p>${m === 'sab' ? 'Parejas de chicas al azar. Suman puntos a la tabla.' : 'Parejas al azar mezclando chicas con chicos y papás (cargalos en ⚙️ Ajustes). No suman a la tabla de las chicas.'}</p><button class="btn full" data-a="mkpairs">🔀 Armar parejas</button></div>`;
+    return h;
+  }
+  h += `<div class="card"><h2>Parejas</h2>${pairs.map((t, k) => { const x = R[k] || {}; const run = sw && sw.m === m && sw.k === k; const pos = rank.indexOf(String(k));
+    const info = x.ms != null ? fmtMs(raceTotal(m, k)) + (x.pen ? ` (${x.pen} falta${x.pen > 1 ? 's' : ''})` : '') + (pos >= 0 ? ` · ${medal(pos)}${m === 'sab' ? ' +' + ([5, 3, 2, 1][pos] || 0) : ''}` : '') : (x.pen ? x.pen + ' falta(s)' : '');
+    return `<div class="pl"><div class="n">${pdot(k)}${t.map(esc).join(' + ')}<small>${info || 'Pareja ' + (k + 1)}</small></div>
+    ${run ? `<button class="btn" data-a="swstop">■ Llegó</button>` : `<button class="btn alt" data-a="swgo" data-v="${k}" ${sw ? 'disabled' : ''}>▶ Largar</button>`}<button class="mk sm" data-a="pen" data-v="${k}" title="Falta +5 s">+5</button><button class="mk sm" data-a="raceclr" data-v="${k}" title="Borrar tiempo">↺</button></div>`; }).join('')}</div>`;
+  h += `<div class="row"><button class="btn ghost" data-a="shareRace">📲 Compartir</button><button class="btn ghost" data-a="mkpairs">🔀 Rearmar parejas</button></div>`;
+  return h;
+}
+const fmtMs = ms => { const s = ms / 1000; return Math.floor(s / 60) + ':' + (s % 60).toFixed(1).padStart(4, '0'); };
+function swTick() { const e = $('swn'); if (e && sw) e.textContent = fmtMs(Date.now() - sw.t0); }
+function raceText(m) { const rank = raceRank(m); return `🏃 CIRCUITO ${m === 'sab' ? 'DE LAS CHICAS' : 'DEL DOMINGO'}\n🎂 *Cumple 14 Luisana*\n\n` + rank.map((k, i) => `${medal(i)} ${S.pairs[m][k].join(' + ')}: ${fmtMs(raceTotal(m, k))}`).join('\n'); }
+
+function vVirales() {
+  const m = S.vmode, V = VL(m), G = S.vt[m];
+  let h = helpBox('virales_' + m, !G.length);
+  h += `<div class="row" style="margin-bottom:12px"><button class="btn ${m === 'sab' ? '' : 'ghost'}" data-a="vmode" data-v="sab">✨ Sábado · chicas</button><button class="btn ${m === 'dom' ? '' : 'ghost'}" data-a="vmode" data-v="dom">🍖 Domingo · papás</button></div>`;
+  if (m === 'dom' && !S.guests.length) h += `<div class="card"><p class="muted">Todavía no cargaste a los chicos y papás del domingo.</p><button class="btn ghost full" data-a="go" data-v="ajustes">⚙️ Cargar invitados</button></div>`;
+  h += `<div class="card"><h2>🔀 Armar grupos ${m === 'sab' ? 'de chicas' : 'mezclados'}</h2><div class="row">${(m === 'sab' ? [2, 3] : [2, 3, 4]).map(n => `<button class="btn alt" data-a="mkvteams" data-v="${n}">${n} grupos</button>`).join('')}</div></div>`;
+  if (!G.length) return h + footer('virales', 'Editar virales de esta ronda');
+  h += timerBox(`<button class="btn" data-a="timer" data-v="300" data-l="Ensayando… ⏳">5 min</button><button class="btn" data-a="timer" data-v="600" data-l="Ensayando… ⏳">10 min</button>`);
+  G.forEach((t, k) => {
+    const j = S.jury[m][k] || {};
+    const opt = key => `<select data-c="jury" data-t="${k}" data-j="${key}"><option value="">–</option>${[...Array(10)].map((_, n) => `<option ${String(j[key]) === String(n + 1) ? 'selected' : ''}>${n + 1}</option>`).join('')}</select>`;
+    h += `<div class="card team" style="border-left-color:${COL[k]}"><h2>${pdot(k)}Grupo ${k + 1}</h2><p>${t.map(p => S.players.includes(p) ? `<b>${esc(p)}</b>` : esc(p)).join(' · ')}</p>
+    <select data-c="viral" data-t="${k}" style="width:100%">${V.map((v, x) => `<option value="${x}" ${S.viral[m][k] === x ? 'selected' : ''}>${v.a ? '🎬 ' : ''}${esc(v.q)}</option>`).join('')}</select>
+    <button class="btn wa full mt" data-a="shareTeam" data-v="${k}">📲 Mandar consigna por WhatsApp</button>
+    <div class="row mt" style="align-items:center"><span><b>Selva</b> ${opt('s')}</span><span><b>Maxi</b> ${opt('m')}</span><span class="val" style="flex:1;text-align:right">${juryPts(m, k)}</span></div></div>`;
+  });
+  return h + footer('virales', 'Editar virales de esta ronda');
+}
+
+function vCounter(g) {
+  const sc = gameScores(g); let h = helpBox(g, isFresh(g));
+  h += `<div class="card"><h2>🎲 Juegos para elegir</h2>${CLASSICS.map(c => `<details><summary>${c[0]}</summary><p class="readp">${esc(c[1])}</p></details>`).join('')}</div>`;
+  h += `<div class="card"><h2>🃏 Generador</h2><div class="word">${esc(word || 'Tocá un botón')}</div><div class="row"><button class="btn alt" data-a="word" data-v="w">🙊 Personaje</button><button class="btn alt" data-a="word" data-v="l">🔤 Letra</button></div></div>`;
+  h += `<div class="card"><h2>Puntos</h2>${S.players.map(p => `<div class="pl"><div class="n">${esc(p)}</div><button class="mk sm" data-a="cnt" data-v="-1" data-p="${esc(p)}">−</button><div class="val">${sc[p]}</div><button class="mk sm" data-a="cnt" data-v="1" data-p="${esc(p)}">+</button></div>`).join('')}</div>`;
+  return h + footer(g, '');
+}
+
+function vTeams() {
+  let h = `<div class="card"><h2>👥 Equipos de chicas al azar</h2><p class="muted">Para la canción (y los clásicos si querés). El circuito usa parejas y los virales, grupos con papás. Si los rearmás, los puntos ya ganados quedan para quien los ganó.</p><div class="row">${[2, 3, 4].filter(n => n <= S.players.length).map(n => `<button class="btn alt" data-a="mkteams" data-v="${n}">${n} equipos</button>`).join('')}</div></div>`;
+  S.teams.forEach((t, k) => { h += `<div class="card team" style="border-left-color:${TEAM[k].c}"><h2>${dot(k)}Equipo ${teamName(k)}</h2>${t.map(esc).join(' · ')}</div>`; });
+  if (S.teams.length) h += `<button class="btn wa full" data-a="shareTeams">📲 Mandar equipos por WhatsApp</button>`;
+  return h;
+}
+
+function vLb() {
+  const { all, t } = totals(), r = ranking(t);
+  let h = `<details class="card rules"><summary>📣 Para la premiación</summary><ol class="read"><li>Anunciá del último puesto al primero, despacito, para darle suspenso.</li><li>Antes del podio: "Y ahora… ¡las tres mejores del Neon Glow!"</li><li>Al final, mandá la tabla al grupo con el botón de WhatsApp.</li></ol></details><div class="card hero"><div class="glow" style="font-size:20px">🏆 TABLA GENERAL</div>${r.slice(0, 3).map((p, i) => `<div class="podium">${medal(i)} ${esc(p)} · ${t[p]}</div>`).join('')}</div>`;
+  h += `<div class="card" style="overflow-x:auto"><table><tr><th>#</th>${SCORED.map(g => `<th>${GAMES[g].e}</th>`).join('')}<th>Total</th></tr>${r.map((p, i) => `<tr><td><button class="lnk" data-a="go" data-v="p:${esc(p)}">${i + 1}. ${esc(p)} ›</button></td>${SCORED.map(g => `<td>${all[g][p]}</td>`).join('')}<td class="tot">${t[p]}</td></tr>`).join('')}</table><p class="muted">${SCORED.map(g => GAMES[g].e + ' ' + GAMES[g].s).join(' · ')}</p><p class="muted">👆 Tocá un nombre para ver en qué sumó cada punto.</p></div>`;
+  return h + `<div class="row"><button class="btn wa" data-a="shareLb">📲 WhatsApp</button><button class="btn ghost" data-a="copyLb">📋 Copiar</button></div>`;
+}
+
+function vEspuma() {
+  return helpBox('espuma', true) + timerBox(`<button class="btn" data-a="timer" data-v="5" data-l="🏆 Ventaja de la ganadora">5 s</button><button class="btn" data-a="timer" data-v="10" data-l="🎯 Blanco móvil">10 s</button><button class="btn" data-a="timer" data-v="60" data-l="🫧 ¡Todos contra todos!">1 min</button>`) +
+    `<button class="btn ghost full" data-a="go" data-v="lb">🏆 Ver quién va primera</button>`;
+}
+
+function vAjustes() {
+  return `<div class="card"><h2>👯 Chicas (suman a la tabla)</h2><textarea id="pl" style="min-height:200px">${esc(S.players.join('\n'))}</textarea></div>
+<div class="card"><h2>👨‍👩‍👧 Invitados del domingo</h2><p class="muted">Chicos y papás, uno por línea. Juegan el circuito del domingo y los virales, pero no suman a la tabla.</p><textarea id="gu" style="min-height:200px">${esc(S.guests.join('\n'))}</textarea></div>
+<button class="btn full" data-a="savePlayers">Guardar</button>
+<div class="card mt"><h2>🧹 Reiniciar</h2><p class="muted">"Borrar puntajes" deja preguntas, temas, equipos y nombres como están.</p><div class="row"><button class="btn ghost" data-a="resetScores">Borrar puntajes</button><button class="btn ghost" data-a="resetAll">Todo a cero</button></div></div>
+<p class="muted">Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.</p>`;
+}
+
+function vEdit(g) {
+  const hint = { quiz: 'Formato: <b>pregunta | respuesta</b>', virales: 'Ronda del domingo (con papás). Formato: <b>consigna | link del video de ejemplo</b> (el link es opcional)', viralesSab: 'Ronda del sábado (chicas). Formato: <b>consigna | link del video de ejemplo</b> (el link es opcional)', cancion: 'Formato: <b>Título | link o ID de YouTube | arranque (s) | estribillo (s)</b>' }[g] || 'Una por línea.';
+  return `<div class="card"><h2>✏️ Editar</h2><p class="muted">${hint}</p><textarea id="ed">${esc(listText(g, S.lists[g]))}</textarea><button class="btn full mt" data-a="saveList" data-v="${g}">Guardar</button></div>`;
+}
+
+const TITLES = { home: '✨ Cumple de Luisana', lb: '🏆 Tabla general', espuma: '🫧 Espuma', ajustes: '⚙️ Ajustes', teams: '👥 Equipos' };
+function render() {
+  let h, t;
+  if (view.startsWith('g:')) {
+    const g = view.slice(2); t = GAMES[g].e + ' ' + GAMES[g].n;
+    h = g === 'cancion' ? vCancion() : g === 'circuito' ? vCircuito() : g === 'virales' ? vVirales() : g === 'clasicos' ? vCounter(g) : vMarks(g);
+  } else if (view.startsWith('p:')) { t = '📊 Puntos'; h = vPlayer(view.slice(2)); }
+  else if (view.startsWith('edit:')) { t = '✏️ Editar'; h = vEdit(view.slice(5)); }
+  else { t = TITLES[view]; h = { home: vHome, lb: vLb, espuma: vEspuma, ajustes: vAjustes, teams: vTeams }[view](); }
+  $('title').textContent = t; $('app').innerHTML = h; $('back').classList.toggle('hidden', view === 'home');
+  const inSong = view === 'g:cancion' && S.teams.length && S.lists.cancion.length;
+  $('ytwrap').style.display = inSong ? 'block' : 'none';
+  if (inSong) { ensureYT(); if (ytReady) preload(); }
+  paint(); swTick();
+}
+
+/* ================== ACCIONES ================== */
+function go(v) {
+  const at = v.indexOf('@'); if (at > 0) { if (v.startsWith('g:virales')) S.vmode = v.slice(at + 1); else S.cmode = v.slice(at + 1); v = v.slice(0, at); save(); }
+  if (v !== view) { stopTimer(true); if (P && ytReady && ytMode === 'play') P.pauseVideo(); }
+  view = v; reveal = false; render(); scrollTo(0, 0);
+}
+const cur = () => view.slice(2);
+const A = {
+  go,
+  reveal() { reveal = true; render(); },
+  mark(v, p) { const g = cur(), i = S.idx[g]; const m = S.marks[g][i] || (S.marks[g][i] = {}); if (m[p] === v) delete m[p]; else m[p] = v; save(); render(); },
+  tmark(v, k) {
+    const i = S.idx.cancion; const m = S.marks.cancion[i] || (S.marks.cancion[i] = {});
+    if (m[k] && m[k].r === v) { delete m[k]; save(); render(); return; }
+    m[k] = { r: v, who: S.teams[k].slice() }; save();
+    if (v === 'ok') { stopTimer(true); if (P && ytReady) P.pauseVideo(); toast(`+1 equipo ${teamName(k)} 🎉`); render(); setTimeout(() => { if (view === 'g:cancion' && S.idx.cancion === i && i < S.lists.cancion.length - 1) A.nav(1); }, 1100); }
+    else { toast(`−1 equipo ${teamName(k)}`); render(); }
+  },
+  nav(v) { const g = cur(); S.idx[g] = Math.max(0, Math.min(S.lists[g].length - 1, S.idx[g] + Number(v))); reveal = false; stopTimer(true); save(); render(); scrollTo(0, 0); },
+  play() { playFrom(curSong().start, 10, '🎶 ¡Escuchen!'); },
+  answer() { if (P && ytReady && ytMode === 'play') { P.pauseVideo(); ytMode = 'idle'; } startTimer(5, '🎤 ¡5 segundos para responder!'); },
+  chorus() { playFrom(curSong().chorus, 15, '🎶 Estribillo'); },
+  peek() { $('ytwrap').classList.toggle('peek'); },
+  setmark(v) { if (!ytReady) { toast('YouTube no está conectado'); return; } const s = curSong(); s[v] = Math.max(0, Math.round(P.getCurrentTime()) - 1); if (v === 'start') prep.id = null; save(); toast('Guardado en ' + s[v] + ' s'); render(); },
+  nudge(v) { const s = curSong(); s.start = Math.max(0, s.start + Number(v)); prep.id = null; save(); toast('Arranca en ' + s.start + ' s'); render(); },
+  timer(v, p, b) { startTimer(Number(v), b.dataset.l); },
+  stop() { stopTimer(); if (P && ytReady && ytMode === 'play') P.pauseVideo(); },
+  share(g) { shareText(g === 'circuito' ? raceText(S.cmode) : gameText(g)); },
+  shareRace() { shareText(raceText(S.cmode)); },
+  shareLb() { shareText(lbText()); },
+  copyLb() { copyText(lbText()); },
+  sharePlayer(p) { shareText(playerText(p)); },
+  mkteams(n) { n = Number(n); const p = shuffle(S.players); S.teams = [...Array(n)].map(() => []); p.forEach((x, i) => S.teams[i % n].push(x)); save(); render(); },
+  shareTeams() { shareText('👥 EQUIPOS · Neon Glow\n\n' + S.teams.map((t, k) => `${['🩷', '💚', '💙', '💛'][k]} ${teamName(k)}: ${t.join(', ')}`).join('\n')); },
+  cmode(v) { S.cmode = v; save(); render(); },
+  vmode(v) { S.vmode = v; save(); render(); },
+  mkpairs() {
+    const m = S.cmode; if (sw && sw.m === m) return;
+    if (Object.keys(S.race[m]).length && !confirm('Se borran los tiempos de este circuito. ¿Rearmar?')) return;
+    let pairs;
+    if (m === 'sab') { const c = chunk2(shuffle(S.players)); pairs = c.out; if (c.left) pairs.length ? pairs[pairs.length - 1].push(c.left) : pairs.push([c.left]); }
+    else {
+      const G = shuffle(S.players), H = shuffle(S.guests); pairs = [];
+      while (G.length && H.length) pairs.push([G.pop(), H.pop()]);
+      const c = chunk2(G.concat(H)); pairs = pairs.concat(c.out); if (c.left) pairs.length ? pairs[pairs.length - 1].push(c.left) : pairs.push([c.left]);
+    }
+    S.pairs[m] = pairs; S.race[m] = {}; save(); render();
+  },
+  mkvteams(n) {
+    const m = S.vmode; n = Number(n); if (Object.keys(S.jury[m]).length && !confirm('Se borran las notas del jurado de esta ronda. ¿Rearmar los grupos?')) return;
+    const G = shuffle(S.players), H = m === 'sab' ? [] : shuffle(S.guests), vt = [...Array(n)].map(() => []);
+    G.forEach((x, i) => vt[i % n].push(x)); H.forEach((x, i) => vt[(i + G.length) % n].push(x));
+    S.vt[m] = vt; S.jury[m] = {}; const vi = shuffle([...VL(m).keys()]); S.viral[m] = {}; vt.forEach((_, k) => S.viral[m][k] = vi[k % vi.length] ?? 0);
+    save(); render();
+  },
+  shareTeam(k) { const m = S.vmode, v = VL(m)[S.viral[m][k]]; shareText(`📱 DESAFÍO DE VIRALES · Neon Glow\n\nGrupo ${Number(k) + 1}: ${S.vt[m][k].join(', ')}\nLes toca: ${v ? v.q : ''}${v && v.a ? '\n🎬 Ejemplo: ' + v.a : ''}\n\nTienen unos minutos para ensayar. Jurado: Selva y Maxi 🎬`); },
+  cnt(v, p) { const g = cur(); S.cnt[g][p] = (S.cnt[g][p] || 0) + Number(v); save(); render(); },
+  word(v) { word = v === 'l' ? 'ABCDEFGHIJLMNOPRSTUV'[Math.floor(Math.random() * 20)] : WORDS[Math.floor(Math.random() * WORDS.length)]; render(); },
+  swgo(k) {
+    if (sw) return; const m = S.cmode; k = Number(k);
+    const prev = S.race[m][k]; S.race[m][k] = { ms: null, pen: prev && prev.ms == null ? prev.pen || 0 : 0, who: S.pairs[m][k].slice() };
+    sw = { m, k, t0: Date.now(), iv: setInterval(swTick, 100) }; beep(520, .2); render();
+  },
+  swstop() { if (!sw) return; const ms = Date.now() - sw.t0; clearInterval(sw.iv); S.race[sw.m][sw.k].ms = ms; save(); sw = null; beep(990, .4); render(); },
+  pen(k) { const m = S.cmode; const x = S.race[m][k] || (S.race[m][k] = { ms: null, pen: 0, who: S.pairs[m][k].slice() }); x.pen = (x.pen || 0) + 1; save(); toast(`Falta para la pareja ${Number(k) + 1} (+5 s)`); render(); },
+  raceclr(k) { const m = S.cmode; if (sw && sw.m === m && sw.k === Number(k)) return; if (S.race[m][k] && S.race[m][k].ms != null && !confirm('¿Borrar el tiempo de esta pareja?')) return; delete S.race[m][k]; save(); render(); },
+  savePlayers() {
+    const lines = id => [...new Set($(id).value.split('\n').map(x => x.trim()).filter(Boolean))];
+    const p = lines('pl'); if (!p.length) return; S.players = p; S.guests = lines('gu').filter(x => !p.includes(x)); save(); toast('Guardado ✔'); go('home');
+  },
+  saveList(g) { S.lists[g] = parseList(g, $('ed').value); if (S.idx[g] != null) S.idx[g] = 0; if (g === 'cancion') prep.id = null; save(); toast('Guardado ✔'); go(g === 'viralesSab' ? 'g:virales' : 'g:' + g); },
+  resetScores() { if (!confirm('¿Borrar todos los puntajes?')) return; S.marks = { conoce: {}, quiz: {}, cancion: {} }; S.race = { sab: {}, dom: {} }; S.jury = { sab: {}, dom: {} }; S.cnt = { clasicos: {} }; S.idx = { conoce: 0, quiz: 0, cancion: 0 }; save(); toast('Puntajes borrados'); go('home'); },
+  resetAll() { if (!confirm('¿Volver TODO a como estaba al principio?')) return; S = fresh(); save(); go('home'); }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; A[b.dataset.a](b.dataset.v, b.dataset.p, b); });
+document.addEventListener('change', e => {
+  const s = e.target;
+  if (s.dataset.c === 'jury') { const m = S.vmode, k = s.dataset.t; const j = S.jury[m][k] || (S.jury[m][k] = {}); j[s.dataset.j] = s.value; j.who = S.vt[m][k].slice(); save(); render(); }
+  if (s.dataset.c === 'viral') { S.viral[S.vmode][s.dataset.t] = Number(s.value); save(); }
+});
+window.addEventListener('beforeunload', e => { if (sw || (T && !T.done)) { e.preventDefault(); e.returnValue = ''; } });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+render();
