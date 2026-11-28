@@ -73,15 +73,57 @@ virales: `🕺 De serios a fiesta: todos quietos en fila con cara seria hasta qu
 💃 Trend de "APT.": coreo grupal con los papás bailando con cara de muy serios | https://vt.tiktok.com/ZSsA58WbP/
 😏 Los pasos prohibidos: un papá se suelta con el baile "sensual" más exagerado y ridículo, y el resto del grupo reacciona | https://vt.tiktok.com/ZSsAPwW6f/
 🏆 Messi levanta la Copa: recreen el momento del Mundial, con el baile de Messi y todo el festejo en cámara lenta | https://youtube.com/shorts/izL0qjI2964
-🐢 Desafío cámara lenta en familia: actúen una escena de todos los días como si fuera en cámara lenta | https://youtube.com/shorts/GKySN7OMenI`,
-viralesSab: `💃 Trend "Acelerada": coreo en grupo copiando el video paso por paso | https://vt.tiktok.com/ZSsA5f5A7/
-👯 "Be My Friends": el baile viral con amigas (¡ideal en pijama!) | https://youtube.com/shorts/WwDEVEw5afk
-🇦🇷 Trend "Argentina y Brasil": la coreo de a dos o en grupo | https://youtube.com/shorts/aYbrGcjyUUA
-📸 Trend "La foto, el video": copien los pasos y las caras | https://youtube.com/shorts/2fiLKPnNauk
-🔥 Coreo de "Hot To Go!" (Chappell Roan) | https://youtube.com/shorts/kI7I-vEUyrY
-🖤 Baile de Merlina / Wednesday (Bloody Mary) | https://youtube.com/shorts/lxl-SHciPbU
+⏳ "Antes vs. ahora": actúen cómo era antes y cómo es ahora | https://youtube.com/shorts/HW-Uij3tmfk
+🎉 "Cha Cha Slide" en familia | https://youtube.com/shorts/xvbyQOHiqpM
+🕺 "Miren su baile": copien la coreo de la familia | https://youtube.com/shorts/MM3qs3iftLw
+🏖️ "YMCA": los papás bailando como en el video | https://youtube.com/shorts/rujdEa3MVYo
+🌙 Moonwalk: ¿quién lo hace mejor? | https://youtube.com/shorts/uLvWDJIeGcU
+🐧 Los pingüinos de Madagascar: recreen el baile | https://youtube.com/shorts/hxd7vlJNHGo
+👨‍👦 Papá e hijo bailando: copien la coreo | https://youtube.com/shorts/WL9w63_ZlDg
+🐴 "Gangnam Style": el baile del caballito | https://youtube.com/shorts/_1eM70TWLhc
+🎩 La inclinación de Michael Jackson ("Smooth Criminal") | https://youtube.com/shorts/4axy6K3UYQY
+💃 Bailecito en familia | https://youtube.com/shorts/xLxJP6xqCBA
+🌋 "El piso es lava": actúenlo en familia | https://youtube.com/shorts/Cc6iITHGJ0Q
+🪩 "Fiebre de sábado por la noche": el baile de los Bee Gees | https://youtube.com/shorts/DuxR-K5zqVI
+🎺 Trend de salsa | https://youtube.com/shorts/qXPgtinoGMc
+🦆 Caminar como pato: el tutorial | https://youtube.com/shorts/Z5cxsGQavy8
+🤸 Poses acrobáticas en familia | https://youtube.com/shorts/6qqy0YGpgfM
+🐢 Desafío cámara lenta: el salto en cámara lenta | https://youtube.com/shorts/mPAJksdCbcs
+🕷️ Estatua congelada con Spider-Man | https://youtube.com/shorts/jBsFVu64Wp4
+🪗 Cumbia con papá | https://youtube.com/shorts/kK7EdifQEAI
+😠 Messi: "¿Qué mirás, bobo?": recreen la escena | https://youtube.com/shorts/DqwxvNdmrKQ
+📼 Bailes de los 70, 80 y 90: un paso de cada época | https://youtube.com/shorts/bCUdjXiS3aA
+🎶 "Muchachos" en el vestuario: el festejo de la Selección | https://youtube.com/shorts/CDdtW4H1mfQ
+🧤 El baile del Dibu Martínez | https://youtube.com/shorts/bc_7oLonwUc`,
+viralesSab: `🖤 Baile de Merlina / Wednesday ("Bloody Mary") | https://youtube.com/shorts/e2ks4X-rP0w
+😎 "Sigma Boy": la coreo con caras de canchera | https://youtube.com/shorts/vtqn0eUfDSk
+⭐ Shuffle de "Astronomía" (Tuzelity): pasitos rápidos con los pies | https://youtube.com/shorts/46QeWkH2xn0
+🥤 "Soda Pop" (Guerreras del K-pop): la coreo de los Saja Boys | https://youtube.com/shorts/LFUdr9hy6s4
+💃 Trend "Acelerada": coreo en grupo copiando el video paso por paso | https://vt.tiktok.com/ZSsA5f5A7/
+🐱 "Gata Only": el baile viral de TikTok | https://youtube.com/shorts/jUjb8XxIfAg
+✨ "Golden" (Guerreras del K-pop): la coreo de Huntrix | https://youtube.com/shorts/fB6pofm4klQ
+🥶 "Aura farming": el baile del nene en el bote, con cara de que nada les importa | https://youtube.com/shorts/xlynXeZi4tQ
+🎬 Baile de Merlina: copien la escena de la serie tal cual | https://youtube.com/shorts/sdTqItJcYdc
+🌷 "Like Jennie": la coreo K-pop | https://youtube.com/shorts/flrmGZAy_s8
+🧲 "Magnetic": la coreo K-pop más pegadiza | https://youtube.com/shorts/prt0fyKeagg
+👯 Baile de mejores amigas: la coreo de a dos | https://youtube.com/shorts/QDUwsm2htc8
+🇧🇷 El trend viral de Brasil (versión argentina) | https://youtube.com/shorts/6TJnLN_YYOk
 ☕ Trend de "Espresso" (Sabrina Carpenter) | https://youtube.com/shorts/ACexW6QRecE
-💘 Coreo de "Cupido" (Tini) | https://youtube.com/shorts/Rat6atFYKSU`,
+💞 "Die With A Smile": baile en pareja bien dramático | https://youtube.com/shorts/h7D41aP3DFk
+🦝 Trend "Pedro Pedro Pedro" | https://youtube.com/shorts/GfXMasMhoUo
+🐍 "Mamushi": el baile viral (el video lo enseña en cámara lenta) | https://youtube.com/shorts/xqSufMfIXRc
+💘 "Cupid" (Fifty Fifty): el baile más tierno de TikTok | https://youtube.com/shorts/pvT3ws99Ayw
+🐨 "Super Shy" (NewJeans) | https://youtube.com/shorts/FAg1xtscjmg
+🤪 "Chipi chipi chapa chapa" | https://youtube.com/shorts/11z2j-bpYgI
+⚡ Challenge de "APT." (Rosé y Bruno Mars) | https://youtube.com/shorts/bjuGAmxyJoY
+🐺 El trend de Shakira | https://youtube.com/shorts/7hiW_BHDSbY
+🍏 "Apple" (Charli XCX): el baile de la manzana | https://youtube.com/shorts/3SIqiqJm0Ew
+💦 "Water" (Tyla): la clase de baile | https://youtube.com/shorts/LBqchqzku_w
+🇦🇷 Trend "Argentina y Brasil": la coreo de a dos o en grupo | https://youtube.com/shorts/aYbrGcjyUUA
+🔥 Coreo de "Hot To Go!" (Chappell Roan) | https://youtube.com/shorts/kI7I-vEUyrY
+💙 "Mi bebito fiu fiu": actúenlo con todo el drama | https://youtube.com/shorts/XWwsp6xpfwI
+🪄 "Abracadabra" (Lady Gaga) | https://youtube.com/shorts/M3KemUYcUjg
+🎉 "Cha Cha Slide": la coreo de fiesta | https://youtube.com/shorts/O2pNXWzjDI0`,
 circuito: `🌀 Dar 5 vueltas con la frente apoyada en un palo de escoba y correr mareada hasta el cono | https://youtube.com/shorts/CEnExxuoGkQ
 🐧 Caminar como pingüino con un globo entre las rodillas hasta la línea | https://youtube.com/shorts/GTTvAjQV1K0
 🥄 Llevar un limón en una cuchara agarrada con la boca (si se cae, vuelve a empezar) | https://youtube.com/shorts/16-aBE9L1wg
@@ -204,13 +246,14 @@ function fresh() {
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.players ? s : null; } catch (e) { return null; } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* sin almacenamiento: sigue en memoria */ } }
 let S = load() || fresh();
-const CONTENIDO = 5;
+const CONTENIDO = 6;
 if ((S.contenido || 1) < CONTENIDO) {
   const f = fresh();
   for (const g of ['conoce', 'quiz']) if (!Object.keys(S.marks[g]).length) { S.lists[g] = f.lists[g]; S.idx[g] = 0; }
   if (!Object.keys(S.race.sab).length && !Object.keys(S.race.dom).length) S.lists.circuito = f.lists.circuito;
   if (!Object.keys(S.jury.sab).length) { S.lists.viralesSab = f.lists.viralesSab; S.vt.sab.forEach((_, k) => { if (S.viral.sab[k] >= f.lists.viralesSab.length) S.viral.sab[k] = 0; }); }
   if (!Object.keys(S.jury.dom).length) { S.lists.virales = f.lists.virales; S.vt.dom.forEach((_, k) => { if (S.viral.dom[k] >= f.lists.virales.length) S.viral.dom[k] = 0; }); }
+  S.sent = {};
   S.contenido = CONTENIDO; save();
 }
 let view = 'home', reveal = false, word = '', T = null, sw = null;
@@ -524,7 +567,7 @@ function vAjustes() {
 <div class="card"><h2>👨‍👩‍👧 Invitados del domingo</h2><p class="muted">Chicos y papás, uno por línea. Juegan el circuito del domingo y los virales, pero no suman a la tabla.</p><textarea id="gu" style="min-height:200px">${esc(S.guests.join('\n'))}</textarea></div>
 <button class="btn full" data-a="savePlayers">Guardar</button>
 <div class="card mt"><h2>🧹 Reiniciar</h2><p class="muted">"Borrar puntajes" deja preguntas, temas, equipos y nombres como están.</p><div class="row"><button class="btn ghost" data-a="resetScores">Borrar puntajes</button><button class="btn ghost" data-a="resetAll">Todo a cero</button></div></div>
-<p class="muted">Si corregís un nombre, sus puntos pasan al nombre nuevo. Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 27</p>`;
+<p class="muted">Si corregís un nombre, sus puntos pasan al nombre nuevo. Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 28</p>`;
 }
 
 function vEdit(g) {
