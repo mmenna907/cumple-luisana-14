@@ -70,19 +70,18 @@ Olivia Rodrigo – Vampire | RlPNh_PBZb4 | 5 | 75
 Harry Styles – As It Was | H5v3kku4y6Q | 5 | 40`,
 virales: `🕺 De serios a fiesta: todos quietos en fila con cara seria hasta que explota "Everybody Dance Now" y se vuelven locos | https://vt.tiktok.com/ZSsAPvC7H/
 🤪 Esto es el descontrol: coreo grupal todos en bloque, copiando los pasos del video lo más exagerado posible | https://vt.tiktok.com/ZSsA5RwLG/
-🧍 Foto grupal que cobra vida: posan como estatuas y, cuando arranca la música, cada uno hace el paso más ridículo que pueda
 💃 Trend de "APT.": coreo grupal con los papás bailando con cara de muy serios | https://vt.tiktok.com/ZSsA58WbP/
 😏 Los pasos prohibidos: un papá se suelta con el baile "sensual" más exagerado y ridículo, y el resto del grupo reacciona | https://vt.tiktok.com/ZSsAPwW6f/
-⚽ Recrear en cámara lenta el penal de Montiel y el festejo del Mundial
-🚢 La escena de Titanic en la proa… con un papá haciendo de Rose
-📺 Publicidad trucha: vender un producto inventado como en la tele
-👠 Desfile de moda con la ropa de los papás
-😭 Lip sync de novela: pelea dramática, llanto y reconciliación`,
+⚽ El penal de Montiel: recreen el penal y el festejo del Mundial, todo en cámara lenta | https://youtube.com/shorts/8b4ptzDLmk0
+🐢 Desafío cámara lenta en familia: actúen una escena de todos los días como si fuera en cámara lenta | https://youtube.com/shorts/GKySN7OMenI`,
 viralesSab: `💃 Trend "Acelerada": coreo en grupo copiando el video paso por paso | https://vt.tiktok.com/ZSsA5f5A7/
-🔥 Coreo de "Hot To Go!" (Chappell Roan)
-🖤 Baile de Merlina / Wednesday (Bloody Mary – Lady Gaga)
-☕ Trend de "Espresso" (Sabrina Carpenter)
-💘 Coreo de "Cupido" (Tini)`,
+👯 "Be My Friends": el baile viral con amigas (¡ideal en pijama!) | https://youtube.com/shorts/WwDEVEw5afk
+🇦🇷 Trend "Argentina y Brasil": la coreo de a dos o en grupo | https://youtube.com/shorts/aYbrGcjyUUA
+📸 Trend "La foto, el video": copien los pasos y las caras | https://youtube.com/shorts/2fiLKPnNauk
+🔥 Coreo de "Hot To Go!" (Chappell Roan) | https://youtube.com/shorts/kI7I-vEUyrY
+🖤 Baile de Merlina / Wednesday (Bloody Mary) | https://youtube.com/shorts/lxl-SHciPbU
+☕ Trend de "Espresso" (Sabrina Carpenter) | https://youtube.com/shorts/ACexW6QRecE
+💘 Coreo de "Cupido" (Tini) | https://youtube.com/shorts/Rat6atFYKSU`,
 circuito: `🌀 Dar 5 vueltas con la frente apoyada en un palo de escoba y correr mareada hasta el cono
 🐧 Caminar como pingüino con un globo entre las rodillas hasta la línea
 🥄 Llevar un limón en una cuchara agarrada con la boca (si se cae, vuelve a empezar)
@@ -205,11 +204,13 @@ function fresh() {
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.players ? s : null; } catch (e) { return null; } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* sin almacenamiento: sigue en memoria */ } }
 let S = load() || fresh();
-const CONTENIDO = 2;
+const CONTENIDO = 3;
 if ((S.contenido || 1) < CONTENIDO) {
   const f = fresh();
   for (const g of ['conoce', 'quiz']) if (!Object.keys(S.marks[g]).length) { S.lists[g] = f.lists[g]; S.idx[g] = 0; }
   if (!Object.keys(S.race.sab).length && !Object.keys(S.race.dom).length) S.lists.circuito = f.lists.circuito;
+  if (!Object.keys(S.jury.sab).length) { S.lists.viralesSab = f.lists.viralesSab; S.vt.sab.forEach((_, k) => { if (S.viral.sab[k] >= f.lists.viralesSab.length) S.viral.sab[k] = 0; }); }
+  if (!Object.keys(S.jury.dom).length) { S.lists.virales = f.lists.virales; S.vt.dom.forEach((_, k) => { if (S.viral.dom[k] >= f.lists.virales.length) S.viral.dom[k] = 0; }); }
   S.contenido = CONTENIDO; save();
 }
 let view = 'home', reveal = false, word = '', T = null, sw = null;
@@ -498,7 +499,7 @@ function vAjustes() {
 <div class="card"><h2>👨‍👩‍👧 Invitados del domingo</h2><p class="muted">Chicos y papás, uno por línea. Juegan el circuito del domingo y los virales, pero no suman a la tabla.</p><textarea id="gu" style="min-height:200px">${esc(S.guests.join('\n'))}</textarea></div>
 <button class="btn full" data-a="savePlayers">Guardar</button>
 <div class="card mt"><h2>🧹 Reiniciar</h2><p class="muted">"Borrar puntajes" deja preguntas, temas, equipos y nombres como están.</p><div class="row"><button class="btn ghost" data-a="resetScores">Borrar puntajes</button><button class="btn ghost" data-a="resetAll">Todo a cero</button></div></div>
-<p class="muted">Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 18</p>`;
+<p class="muted">Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 19</p>`;
 }
 
 function vEdit(g) {
