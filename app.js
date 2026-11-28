@@ -72,7 +72,7 @@ virales: `🕺 De serios a fiesta: todos quietos en fila con cara seria hasta qu
 🤪 Esto es el descontrol: coreo grupal todos en bloque, copiando los pasos del video lo más exagerado posible | https://vt.tiktok.com/ZSsA5RwLG/
 💃 Trend de "APT.": coreo grupal con los papás bailando con cara de muy serios | https://vt.tiktok.com/ZSsA58WbP/
 😏 Los pasos prohibidos: un papá se suelta con el baile "sensual" más exagerado y ridículo, y el resto del grupo reacciona | https://vt.tiktok.com/ZSsAPwW6f/
-⚽ El penal de Montiel: recreen el penal y el festejo del Mundial, todo en cámara lenta | https://youtube.com/shorts/8b4ptzDLmk0
+🏆 Messi levanta la Copa: recreen el momento del Mundial, con el baile de Messi y todo el festejo en cámara lenta | https://youtube.com/shorts/izL0qjI2964
 🐢 Desafío cámara lenta en familia: actúen una escena de todos los días como si fuera en cámara lenta | https://youtube.com/shorts/GKySN7OMenI`,
 viralesSab: `💃 Trend "Acelerada": coreo en grupo copiando el video paso por paso | https://vt.tiktok.com/ZSsA5f5A7/
 👯 "Be My Friends": el baile viral con amigas (¡ideal en pijama!) | https://youtube.com/shorts/WwDEVEw5afk
@@ -204,7 +204,7 @@ function fresh() {
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.players ? s : null; } catch (e) { return null; } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* sin almacenamiento: sigue en memoria */ } }
 let S = load() || fresh();
-const CONTENIDO = 3;
+const CONTENIDO = 4;
 if ((S.contenido || 1) < CONTENIDO) {
   const f = fresh();
   for (const g of ['conoce', 'quiz']) if (!Object.keys(S.marks[g]).length) { S.lists[g] = f.lists[g]; S.idx[g] = 0; }
@@ -499,7 +499,7 @@ function vAjustes() {
 <div class="card"><h2>👨‍👩‍👧 Invitados del domingo</h2><p class="muted">Chicos y papás, uno por línea. Juegan el circuito del domingo y los virales, pero no suman a la tabla.</p><textarea id="gu" style="min-height:200px">${esc(S.guests.join('\n'))}</textarea></div>
 <button class="btn full" data-a="savePlayers">Guardar</button>
 <div class="card mt"><h2>🧹 Reiniciar</h2><p class="muted">"Borrar puntajes" deja preguntas, temas, equipos y nombres como están.</p><div class="row"><button class="btn ghost" data-a="resetScores">Borrar puntajes</button><button class="btn ghost" data-a="resetAll">Todo a cero</button></div></div>
-<p class="muted">Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 19</p>`;
+<p class="muted">Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 20</p>`;
 }
 
 function vEdit(g) {
