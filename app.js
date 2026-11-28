@@ -439,7 +439,7 @@ function teamBuilder(slot) {
     const here = pick && pick.slot === slot && !t.includes(pick.p);
     h += `<div class="pl"><div class="n"><span class="dot" style="color:${c.col(k)}"></span>${c.name(k)}<div class="chips" style="justify-content:flex-start;margin-top:6px">${t.map(p => `<button class="chip${pick && pick.slot === slot && pick.p === p ? ' sel' : ''}" data-a="pick" data-v="${slot}|${esc(p)}">${esc(p)}</button>`).join('')}</div></div>${here ? `<button class="btn alt" data-a="moveto" data-v="${slot}|${k}">⬅ Pasar acá</button>` : ''}</div>`;
   });
-  if (G.length) h += `<p class="muted">✏️ Para cambiar a alguien de equipo: tocá su nombre y después "Pasar acá" en el otro equipo.</p><button class="btn wa full" data-a="shareG" data-v="${slot}">📲 Mandar equipos por WhatsApp</button>`;
+  if (G.length) h += `<p class="muted">✏️ Para cambiar a alguien de equipo: tocá su nombre y después "Pasar acá" en el otro equipo.</p><button class="btn wa full" data-a="shareG" data-v="${slot}">📲 Mandar equipos por WhatsApp</button><button class="btn full mt" data-a="tbdone" data-v="${slot}">▶ Listo, ¡a jugar!</button>`;
   return h + `</details>`;
 }
 
@@ -513,7 +513,7 @@ function vAjustes() {
 <div class="card"><h2>👨‍👩‍👧 Invitados del domingo</h2><p class="muted">Chicos y papás, uno por línea. Juegan el circuito del domingo y los virales, pero no suman a la tabla.</p><textarea id="gu" style="min-height:200px">${esc(S.guests.join('\n'))}</textarea></div>
 <button class="btn full" data-a="savePlayers">Guardar</button>
 <div class="card mt"><h2>🧹 Reiniciar</h2><p class="muted">"Borrar puntajes" deja preguntas, temas, equipos y nombres como están.</p><div class="row"><button class="btn ghost" data-a="resetScores">Borrar puntajes</button><button class="btn ghost" data-a="resetAll">Todo a cero</button></div></div>
-<p class="muted">Si corregís un nombre, sus puntos pasan al nombre nuevo. Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 23</p>`;
+<p class="muted">Si corregís un nombre, sus puntos pasan al nombre nuevo. Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 24</p>`;
 }
 
 function vEdit(g) {
@@ -587,6 +587,7 @@ const A = {
     if (c.busy() && !confirm('Se borran los tiempos o notas ya cargados de este juego. ¿Rearmar los equipos?')) return;
     pick = null; c.set(makeGroups(slot, Number(n))); c.reset(); rulesOpen['tb_' + slot] = true; save(); render();
   },
+  tbdone(slot) { pick = null; for (const k in rulesOpen) rulesOpen[k] = false; render(); scrollTo(0, 0); },
   pick(v) { const i = v.indexOf('|'), slot = v.slice(0, i), p = v.slice(i + 1); pick = pick && pick.slot === slot && pick.p === p ? null : { slot, p }; render(); },
   moveto(v) {
     const [slot, k] = v.split('|'), c = SLOTS[slot], G = c.get(), from = G.find(t => t.includes(pick.p));
