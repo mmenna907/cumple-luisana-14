@@ -232,7 +232,7 @@ function gameScores(g) {
   if (g === 'conoce' || g === 'quiz') { const no = g === 'conoce' ? -1 : 0; for (const i in S.marks[g]) for (const p in S.marks[g][i]) if (p in r) r[p] += S.marks[g][i][p] === 'ok' ? 1 : no; }
   else if (g === 'cancion') { for (const i in S.marks.cancion) for (const k in S.marks.cancion[i]) { const m = S.marks.cancion[i][k]; add(r, m.who, m.r === 'ok' ? 1 : -1); } }
   else if (g === 'circuito') raceRank('sab').forEach((k, pos) => add(r, S.race.sab[k].who, [5, 3, 2, 1][pos] || 0));
-  else if (g === 'virales') { for (const m of ['sab', 'dom']) for (const k in S.jury[m]) add(r, S.jury[m][k].who, juryPts(m, k)); }
+  else if (g === 'virales') { for (const m of ['sab', 'dom']) for (const k in S.jury[m]) { const j = S.jury[m][k]; if (j.s && j.m) add(r, j.who, juryPts(m, k)); } }
   else if (S.cnt[g]) { for (const p in S.cnt[g]) if (p in r) r[p] += S.cnt[g][p]; }
   for (const p in r) r[p] = Math.round(r[p] * 10) / 10;
   return r;
@@ -328,7 +328,7 @@ function history(p) {
   });
   raceRank('sab').forEach((k, pos) => { const x = S.race.sab[k]; if (!x.who.includes(p)) return;
     put('circuito', `${medal(pos)} ${pos + 1}.º puesto con ${x.who.filter(y => y !== p).join(' y ') || 'su pareja'} (${fmtMs(raceTotal('sab', k))}${x.pen ? ', ' + x.pen + ' falta' + (x.pen > 1 ? 's' : '') : ''})`, [5, 3, 2, 1][pos] || 0); });
-  for (const m of ['sab', 'dom']) for (const k in S.jury[m]) { const j = S.jury[m][k]; if (!(j.who || []).includes(p)) continue; const v = VL(m)[S.viral[m][k]];
+  for (const m of ['sab', 'dom']) for (const k in S.jury[m]) { const j = S.jury[m][k]; if (!(j.who || []).includes(p) || !j.s || !j.m) continue; const v = VL(m)[S.viral[m][k]];
     put('virales', `${m === 'sab' ? 'Sábado' : 'Domingo'}: ${v ? v.q.split(':')[0] : 'viral'} · Selva ${j.s || '–'}, Maxi ${j.m || '–'}`, juryPts(m, k)); }
   const c = S.cnt.clasicos[p]; if (c) put('clasicos', 'Puntos de la ronda de clásicos', c);
   return H;
@@ -468,16 +468,19 @@ function vVirales() {
   h += `<div class="row" style="margin-bottom:12px"><button class="btn ${m === 'sab' ? '' : 'ghost'}" data-a="vmode" data-v="sab">✨ Sábado · chicas</button><button class="btn ${m === 'dom' ? '' : 'ghost'}" data-a="vmode" data-v="dom">🍖 Domingo · papás</button></div>`;
   h += teamBuilder('vir_' + m);
   if (!G.length) return h + footer('virales', 'Editar virales de esta ronda');
+  h += `<button class="btn wa full" data-a="shareAllVir" style="margin-bottom:12px">📲 Mandar todos los videos (un solo mensaje)</button>`;
   h += timerBox(`<button class="btn" data-a="timer" data-v="300" data-l="Ensayando… ⏳">5 min</button><button class="btn" data-a="timer" data-v="600" data-l="Ensayando… ⏳">10 min</button>`);
   G.forEach((t, k) => {
     const j = S.jury[m][k] || {};
-    const opt = key => `<select data-c="jury" data-t="${k}" data-j="${key}"><option value="">–</option>${[...Array(10)].map((_, n) => `<option ${String(j[key]) === String(n + 1) ? 'selected' : ''}>${n + 1}</option>`).join('')}</select>`;
+    const nums = key => `<div class="nums">${[...Array(10)].map((_, n) => `<button class="num${String(j[key]) === String(n + 1) ? ' on' : ''}" data-a="nota" data-v="${k}|${key}|${n + 1}">${n + 1}</button>`).join('')}</div>`;
     h += `<div class="card team" style="border-left-color:${COL[k]}"><h2>${pdot(k)}Grupo ${k + 1}</h2><p>${t.map(p => S.players.includes(p) ? `<b>${esc(p)}</b>` : esc(p)).join(' · ')}</p>
     <select data-c="viral" data-t="${k}" style="width:100%">${V.map((v, x) => `<option value="${x}" ${S.viral[m][k] === x ? 'selected' : ''}>${v.a ? '🎬 ' : ''}${esc(v.q)}</option>`).join('')}</select>
     ${(() => { const v = V[S.viral[m][k]]; return v && v.a ? `<div class="row mt"><a class="btn ghost" href="${esc(v.a)}" target="_blank" rel="noopener">🎬 Ver video</a><button class="btn ghost" data-a="setlink" data-v="${k}">🔗 Cambiar link</button></div>` : `<p class="muted mt">⚠️ Este viral todavía no tiene video.</p><button class="btn alt full" data-a="setlink" data-v="${k}">🔗 Pegar link del video</button>`; })()}
     <button class="btn wa full mt" data-a="shareTeam" data-v="${k}">📲 Mandarles el video por WhatsApp</button>
-    <div class="row mt" style="align-items:center"><span><b>Selva</b> ${opt('s')}</span><span><b>Maxi</b> ${opt('m')}</span><span class="val" style="flex:1;text-align:right">${juryPts(m, k)}</span></div></div>`;
+    <div class="jury"><b>⭐ Nota de Selva</b>${nums('s')}<b>⭐ Nota de Maxi</b>${nums('m')}<div class="prom">${j.s && j.m ? `Promedio: <b>${juryPts(m, k)}</b> · +${juryPts(m, k)} a cada chica` : j.s || j.m ? 'Falta la otra nota (todavía no suma)' : 'Todavía sin notas'}</div></div></div>`;
   });
+  const conNota = G.map((_, k) => k).filter(k => S.jury[m][k] && S.jury[m][k].s && S.jury[m][k].m).sort((a, b) => juryPts(m, b) - juryPts(m, a));
+  if (conNota.length) h += `<div class="card"><h2>🏆 Resultados de la ronda</h2>${conNota.map(k => `<div class="pl"><div class="n">${medal(1 + conNota.filter(o => juryPts(m, o) > juryPts(m, k)).length - 1)} Grupo ${k + 1}<small>${G[k].map(esc).join(', ')}</small></div><div class="val">${juryPts(m, k)}</div></div>`).join('')}<button class="btn wa full mt" data-a="shareVir">📲 Mandar resultados</button></div>`;
   return h + footer('virales', 'Editar virales de esta ronda');
 }
 
@@ -513,7 +516,7 @@ function vAjustes() {
 <div class="card"><h2>👨‍👩‍👧 Invitados del domingo</h2><p class="muted">Chicos y papás, uno por línea. Juegan el circuito del domingo y los virales, pero no suman a la tabla.</p><textarea id="gu" style="min-height:200px">${esc(S.guests.join('\n'))}</textarea></div>
 <button class="btn full" data-a="savePlayers">Guardar</button>
 <div class="card mt"><h2>🧹 Reiniciar</h2><p class="muted">"Borrar puntajes" deja preguntas, temas, equipos y nombres como están.</p><div class="row"><button class="btn ghost" data-a="resetScores">Borrar puntajes</button><button class="btn ghost" data-a="resetAll">Todo a cero</button></div></div>
-<p class="muted">Si corregís un nombre, sus puntos pasan al nombre nuevo. Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 25</p>`;
+<p class="muted">Si corregís un nombre, sus puntos pasan al nombre nuevo. Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 26</p>`;
 }
 
 function vEdit(g) {
@@ -619,6 +622,19 @@ const A = {
     if (!v.a && !confirm('Este viral no tiene video. ¿Mandar solo la consigna?')) return;
     const video = v.a ? `🎬 Tienen que recrear este video:\n${v.a}\n\n` : '';
     shareText(`📱 DESAFÍO DE VIRALES · Cumple 14 de Luisana\n\nGrupo ${Number(k) + 1}: ${S.vt[m][k].join(', ')}\n\n${video}✨ ${v.q}\n\nTienen unos minutos para ensayar. Jurado: Selva y Maxi 🏆`);
+  },
+  nota(v) {
+    const [k, key, n] = v.split('|'), m = S.vmode; if (!S.vt[m][k]) return;
+    const j = S.jury[m][k] || (S.jury[m][k] = {});
+    j[key] = j[key] === n ? '' : n; j.who = S.vt[m][k].slice(); save(); render();
+  },
+  shareAllVir() {
+    const m = S.vmode, V = VL(m);
+    shareText(`📱 DESAFÍO DE VIRALES · Cumple 14 de Luisana\n\n` + S.vt[m].map((t, k) => { const v = V[S.viral[m][k]]; return `👥 *Grupo ${k + 1}:* ${t.join(', ')}\n✨ ${v ? v.q : ''}${v && v.a ? '\n🎬 ' + v.a : ''}`; }).join('\n\n') + `\n\nTienen unos minutos para ensayar. Jurado: Selva y Maxi 🏆`);
+  },
+  shareVir() {
+    const m = S.vmode, G = S.vt[m], ks = G.map((_, k) => k).filter(k => S.jury[m][k] && S.jury[m][k].s && S.jury[m][k].m).sort((a, b) => juryPts(m, b) - juryPts(m, a));
+    shareText(`📱 RESULTADOS DE VIRALES (${m === 'sab' ? 'sábado' : 'domingo'})\n🎂 *Cumple 14 Luisana*\n\n` + ks.map(k => `${medal(ks.filter(o => juryPts(m, o) > juryPts(m, k)).length)} Grupo ${k + 1} (${G[k].join(', ')}): ${juryPts(m, k)} · Selva ${S.jury[m][k].s}, Maxi ${S.jury[m][k].m}`).join('\n'));
   },
   setlink(k) {
     const m = S.vmode, v = VL(m)[S.viral[m][k]]; if (!v) return;

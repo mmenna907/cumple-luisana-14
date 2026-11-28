@@ -80,3 +80,9 @@ h2{font-size:18px;margin:2px 0 10px}
 button.chip{background:transparent;font:inherit;font-size:14px;font-weight:700}
 .chip.sel{background:var(--cyan);color:#0a0612}
 button,a,select,summary{touch-action:manipulation}
+.jury{margin-top:12px;border-top:1px solid #ffffff14;padding-top:10px}
+.jury>b{display:block;margin:6px 0}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.num{min-height:48px;border-radius:12px;border:1.5px solid #ffffff2a;background:transparent;color:#fff;font:800 18px system-ui,sans-serif}
+.num.on{background:var(--yellow);border-color:var(--yellow);color:#0a0612;box-shadow:0 0 12px #fff20088}
+.prom{margin-top:10px;font-size:16px;color:var(--cyan)}
