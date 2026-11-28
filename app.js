@@ -139,12 +139,11 @@ cancion: {
     'Y si ganan, ¡les dejo el tema sonando para que lo canten bien fuerte! 🎤'],
   app: '▶ 10 s: suena y corta sola. Cuando aprietan el pulsador, tocá 🎤 5 s. Después marcá el equipo: ✅ suma el punto; ❌ le da la chance al otro equipo. 🎶 pone 15 s de estribillo. 🔊 deja el tema sonando desde el estribillo hasta que toques ■ o Siguiente.' },
 quiz: {
-  leer: ['Quiz de preguntas rápidas.',
-    'Les leo una pregunta y cada una escribe su respuesta en un papelito, sin mirar a las demás.',
-    'Cuando digo "¡Tiempo!", muestran todas su papelito a la vez.',
-    'Cada respuesta correcta suma 1 punto. Las incorrectas no restan.'],
-  app: 'Leé la pregunta, dales unos segundos y tocá Ver respuesta. Marcá ✅ a las que acertaron.',
-  need: 'Papelitos y lapiceras para cada una.' },
+  leer: ['Quiz de preguntas rápidas, por turnos.',
+    'Le hago una pregunta a cada una, en orden. Cuando les toque, respondan en voz alta.',
+    'Solo contesta la que tiene el turno: las demás, calladitas y sin soplar.',
+    'Respuesta correcta: suma 1 punto. Si se equivoca, no resta.'],
+  app: 'Arriba dice a quién le toca. Leé la pregunta, esperá su respuesta, tocá Ver respuesta y marcá ✅ o ❌. Después, Siguiente.' },
 virales_sab: {
   leer: ['Desafío de virales, versión chicas.',
     'Las voy a dividir en grupos. A cada grupo le mando por WhatsApp un baile viral con el video de ejemplo.',
@@ -178,14 +177,14 @@ const GAMES = {
 conoce: { n: '¿Cuánto conocés a Luisana?', s: 'Conoce', e: '💖', help: 'Le hacés la pregunta a la que le toca (o a todas). Luisana responde con 👍 o 👎. Correcta: +1. Incorrecta: −1.' },
 circuito: { n: 'Circuito de coordinación', s: 'Circuito', e: '🏃', help: 'Postas por parejas: sale una, hace todas las estaciones, vuelve y sale la compañera. Tocá "Largar" al arrancar y "Llegó" al terminar. Cada falta suma 5 s. El del sábado (chicas) suma a la tabla: 1.º 5, 2.º 3, 3.º 2, 4.º 1. El del domingo (con chicos y papás) es para divertirse y tiene su propio ranking.' },
 cancion: { n: 'Adiviná la canción', s: 'Canción', e: '🎵', help: 'Tocá ▶ y suenan 10 s. El equipo que aprieta primero el pulsador responde. ✅ suma +1 a cada integrante y pasa solo al tema siguiente. ❌ resta −1 y el otro equipo puede intentar (podés poner el estribillo).' },
-quiz: { n: 'Quiz', s: 'Quiz', e: '🧠', help: 'Leé la pregunta, tocá "Ver respuesta" y marcá quién acertó. Acierto: +1.' },
+quiz: { n: 'Quiz', s: 'Quiz', e: '🧠', help: 'Por turnos: cada una responde su pregunta. Acierto: +1.' },
 virales: { n: 'Desafío de virales', s: 'Virales', e: '📱', help: 'Dos rondas. Sábado a la noche: grupos de chicas con bailes virales de su edad. Domingo: grupos mezclados con chicos y papás, con virales para hacer el ridículo. Cada grupo recibe la consigna y el video por WhatsApp, ensaya unos minutos y lo presenta. Selva y Maxi ponen nota del 1 al 10. Las chicas suman a la tabla el promedio de su grupo en cada ronda.' },
 clasicos: { n: 'Ronda de clásicos', s: 'Clásicos', e: '🎲', help: 'Elegí un juego de la lista y sumá o restá puntos a mano.' }
 };
 const DAYS = [
 ['☀️ Sábado · mediodía', [['conoce', 'Para romper el hielo después de las empanadas']]],
 ['🏊 Sábado · tarde', [['circuito@sab', 'Parejas de chicas, con cronómetro']]],
-['🌙 Sábado · noche', [['cancion', 'Por equipos, con el pulsador'], ['quiz', 'Preguntas rápidas'], ['virales@sab', 'Ronda de chicas: bailes virales'], ['clasicos', 'Para la pijamada']]],
+['🌙 Sábado · noche', [['cancion', 'Por equipos, con el pulsador'], ['quiz', 'Preguntas rápidas, por turnos'], ['virales@sab', 'Ronda de chicas: bailes virales'], ['clasicos', 'Para la pijamada']]],
 ['🍖 Domingo', [['virales@dom', 'Ronda con papás · jurado: Selva y Maxi'], ['circuito@dom', 'Parejas con chicos y papás'], ['espuma', '12 tarritos, juegan todos'], ['lb', 'Premiación final 🏆']]]
 ];
 const SCORED = ['conoce', 'circuito', 'cancion', 'quiz', 'virales', 'clasicos'];
@@ -370,7 +369,7 @@ function vMarks(g) {
   const L = S.lists[g]; if (!L.length) return `<div class="card">No hay preguntas.</div>` + footer(g, 'Cargar preguntas');
   const i = S.idx[g] = Math.min(S.idx[g] || 0, L.length - 1), it = L[i], m = S.marks[g][i] || {}, sc = gameScores(g);
   let h = helpBox(g, isFresh(g));
-  h += `<div class="card"><div class="counter"><span>Pregunta ${i + 1} de ${L.length}</span>${g === 'conoce' ? `<span class="turn">Le toca: ${esc(S.players[i % S.players.length])}</span>` : ''}</div><div class="q">${esc(it.q)}</div>
+  h += `<div class="card"><div class="counter"><span>Pregunta ${i + 1} de ${L.length}</span>${g === 'conoce' || g === 'quiz' ? `<span class="turn">Le toca: ${esc(S.players[i % S.players.length])}</span>` : ''}</div><div class="q">${esc(it.q)}</div>
   ${it.a ? (reveal ? `<div class="ans">✔ ${esc(it.a)}</div>` : `<button class="btn alt full mt" data-a="reveal">👀 Ver respuesta</button>`) : ''}</div>`;
   h += `<div class="card">${S.players.map(p => `<div class="pl"><div class="n">${esc(p)}<small>${sc[p]} pts</small></div><button class="mk ok ${m[p] === 'ok' ? 'on' : ''}" data-a="mark" data-v="ok" data-p="${esc(p)}">${g === 'conoce' ? '👍' : '✅'}</button><button class="mk no ${m[p] === 'no' ? 'on' : ''}" data-a="mark" data-v="no" data-p="${esc(p)}">${g === 'conoce' ? '👎' : '❌'}</button></div>`).join('')}</div>`;
   return h + footer(g, 'Editar preguntas') + navBar(i, L.length);
@@ -466,7 +465,7 @@ function vAjustes() {
 <div class="card"><h2>👨‍👩‍👧 Invitados del domingo</h2><p class="muted">Chicos y papás, uno por línea. Juegan el circuito del domingo y los virales, pero no suman a la tabla.</p><textarea id="gu" style="min-height:200px">${esc(S.guests.join('\n'))}</textarea></div>
 <button class="btn full" data-a="savePlayers">Guardar</button>
 <div class="card mt"><h2>🧹 Reiniciar</h2><p class="muted">"Borrar puntajes" deja preguntas, temas, equipos y nombres como están.</p><div class="row"><button class="btn ghost" data-a="resetScores">Borrar puntajes</button><button class="btn ghost" data-a="resetAll">Todo a cero</button></div></div>
-<p class="muted">Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 15</p>`;
+<p class="muted">Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 16</p>`;
 }
 
 function vEdit(g) {
