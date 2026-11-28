@@ -1,5 +1,5 @@
 // Guarda los archivos del juego para que abra sin señal. Responde desde la caché y la actualiza en segundo plano.
-const VERSION = 'cumple-v11';
+const VERSION = 'cumple-v12';
 const ARCHIVOS = ['./', 'style.css', 'app.js', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', e => {

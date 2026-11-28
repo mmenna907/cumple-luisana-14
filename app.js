@@ -358,7 +358,8 @@ function vHome() {
   h += `<button class="btn ghost full mt" data-a="go" data-v="ajustes">⚙️ Jugadoras y ajustes</button>`;
   return h;
 }
-const helpBox = (key, open) => { const r = RULES[key]; return `<details class="card rules"${open ? ' open' : ''}><summary>📣 Explicar el juego</summary><ol class="read">${r.leer.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${r.need ? `<p class="muted">🧺 <b>Necesitás:</b> ${esc(r.need)}</p>` : ''}<p class="muted">📱 <b>En la app:</b> ${esc(r.app)}</p></details>`; };
+const rulesOpen = {};
+const helpBox = (key, open) => { const r = RULES[key]; if (!(key in rulesOpen)) rulesOpen[key] = !!open; return `<details class="card rules" data-k="${key}"${rulesOpen[key] ? ' open' : ''}><summary>📣 Explicar el juego</summary><ol class="read">${r.leer.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${r.need ? `<p class="muted">🧺 <b>Necesitás:</b> ${esc(r.need)}</p>` : ''}<p class="muted">📱 <b>En la app:</b> ${esc(r.app)}</p></details>`; };
 const isFresh = g => !Object.keys(g === 'clasicos' ? S.cnt.clasicos : S.marks[g]).length;
 const needTeams = () => `<div class="card"><p>Primero armá los equipos.</p><button class="btn full" data-a="go" data-v="teams">👥 Armar equipos</button></div>`;
 const footer = (g, label) => `<div class="row"><button class="btn ghost" data-a="share" data-v="${g}">📲 Compartir</button>${label ? `<button class="btn ghost" data-a="go" data-v="edit:${g === 'virales' && S.vmode === 'sab' ? 'viralesSab' : g}">✏️ ${label}</button>` : ''}</div>`;
@@ -506,7 +507,7 @@ const A = {
     if (v === 'ok') { stopTimer(true); if (P && ytReady) P.pauseVideo(); toast(`+1 equipo ${teamName(k)} 🎉`); render(); setTimeout(() => { if (view === 'g:cancion' && S.idx.cancion === i && i < S.lists.cancion.length - 1) A.nav(1); }, 1100); }
     else { toast(`−1 equipo ${teamName(k)}`); render(); }
   },
-  nav(v) { const g = cur(); S.idx[g] = Math.max(0, Math.min(S.lists[g].length - 1, S.idx[g] + Number(v))); reveal = false; stopTimer(true); save(); render(); scrollTo(0, 0); },
+  nav(v) { const g = cur(); for (const k in rulesOpen) rulesOpen[k] = false; S.idx[g] = Math.max(0, Math.min(S.lists[g].length - 1, S.idx[g] + Number(v))); reveal = false; stopTimer(true); save(); render(); scrollTo(0, 0); },
   play() { playFrom(curSong().start, 10, '🎶 ¡Escuchen!'); },
   answer() { if (P && ytReady && ytMode === 'play') { P.pauseVideo(); ytMode = 'idle'; } startTimer(5, '🎤 ¡5 segundos para responder!'); },
   chorus() { playFrom(curSong().chorus, 15, '🎶 Estribillo'); },
@@ -568,6 +569,7 @@ document.addEventListener('change', e => {
   if (s.dataset.c === 'jury') { const m = S.vmode, k = s.dataset.t; const j = S.jury[m][k] || (S.jury[m][k] = {}); j[s.dataset.j] = s.value; j.who = S.vt[m][k].slice(); save(); render(); }
   if (s.dataset.c === 'viral') { S.viral[S.vmode][s.dataset.t] = Number(s.value); save(); }
 });
+document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.k) rulesOpen[d.dataset.k] = d.open; }, true);
 window.addEventListener('beforeunload', e => { if (sw || (T && !T.done)) { e.preventDefault(); e.returnValue = ''; } });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 render();
