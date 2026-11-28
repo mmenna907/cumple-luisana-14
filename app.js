@@ -373,6 +373,19 @@ const needTeams = () => `<div class="card"><p>Primero armá los equipos.</p><but
 const footer = (g, label) => `<div class="row"><button class="btn ghost" data-a="share" data-v="${g}">📲 Compartir</button>${label ? `<button class="btn ghost" data-a="go" data-v="edit:${g === 'virales' && S.vmode === 'sab' ? 'viralesSab' : g}">✏️ ${label}</button>` : ''}</div>`;
 const navBar = (i, n) => `<div class="sticky"><button class="btn ghost" data-a="nav" data-v="-1" ${i === 0 ? 'disabled' : ''}>‹ Anterior</button><button class="btn" data-a="nav" data-v="1" ${i === n - 1 ? 'disabled' : ''}>Siguiente ›</button></div>`;
 
+function renameEverywhere(a, b) {
+  const sw2 = arr => (arr || []).map(x => x === a ? b : x);
+  for (const g of ['conoce', 'quiz']) for (const i in S.marks[g]) { const m = S.marks[g][i]; if (a in m) { m[b] = m[a]; delete m[a]; } }
+  for (const i in S.marks.cancion) for (const k in S.marks.cancion[i]) S.marks.cancion[i][k].who = sw2(S.marks.cancion[i][k].who);
+  for (const m of ['sab', 'dom']) {
+    for (const k in S.race[m]) S.race[m][k].who = sw2(S.race[m][k].who);
+    for (const k in S.jury[m]) S.jury[m][k].who = sw2(S.jury[m][k].who);
+  }
+  if (a in S.cnt.clasicos) { S.cnt.clasicos[b] = S.cnt.clasicos[a]; delete S.cnt.clasicos[a]; }
+  Object.values(SLOTS).forEach(c => c.set(c.get().map(sw2)));
+}
+const lastCard = (L, i, g) => i === L.length - 1 && L.length > 1 ? `<div class="card" style="border-color:var(--yellow)"><b>🏁 ¡${g === 'cancion' ? 'Último tema' : 'Última pregunta'}!</b><p class="muted">Cuando terminen, mandá los resultados al grupo.</p><button class="btn wa full" data-a="share" data-v="${g}">📲 Mandar resultados</button></div>` : '';
+
 function vMarks(g) {
   const L = S.lists[g]; if (!L.length) return `<div class="card">No hay preguntas.</div>` + footer(g, 'Cargar preguntas');
   const i = S.idx[g] = Math.min(S.idx[g] || 0, L.length - 1), it = L[i], m = S.marks[g][i] || {}, sc = gameScores(g);
@@ -380,7 +393,7 @@ function vMarks(g) {
   h += `<div class="card"><div class="counter"><span>Pregunta ${i + 1} de ${L.length}</span>${g === 'conoce' || g === 'quiz' ? `<span class="turn">Le toca: ${esc(S.players[i % S.players.length])}</span>` : ''}</div><div class="q">${esc(it.q)}</div>
   ${it.a ? (reveal ? `<div class="ans">✔ ${esc(it.a)}</div>` : `<button class="btn alt full mt" data-a="reveal">👀 Ver respuesta</button>`) : ''}</div>`;
   h += `<div class="card">${S.players.map(p => `<div class="pl"><div class="n">${esc(p)}<small>${sc[p]} pts</small></div><button class="mk ok ${m[p] === 'ok' ? 'on' : ''}" data-a="mark" data-v="ok" data-p="${esc(p)}">${g === 'conoce' ? '👍' : '✅'}</button><button class="mk no ${m[p] === 'no' ? 'on' : ''}" data-a="mark" data-v="no" data-p="${esc(p)}">${g === 'conoce' ? '👎' : '❌'}</button></div>`).join('')}</div>`;
-  return h + footer(g, 'Editar preguntas') + navBar(i, L.length);
+  return h + lastCard(L, i, g) + footer(g, 'Editar preguntas') + navBar(i, L.length);
 }
 
 function vCancion() {
@@ -393,7 +406,7 @@ function vCancion() {
   h += `<div class="card"><h2>¿Qué equipo apretó?</h2>${S.teams.map((t, k) => `<div class="pl"><div class="n">${dot(k)}${teamName(k)}<small>${t.map(esc).join(', ')}</small></div><button class="mk ok ${m[k] && m[k].r === 'ok' ? 'on' : ''}" data-a="tmark" data-v="ok" data-p="${k}">✅</button><button class="mk no ${m[k] && m[k].r === 'no' ? 'on' : ''}" data-a="tmark" data-v="no" data-p="${k}">❌</button></div>`).join('')}</div>`;
   h += `<details class="card"><summary>🎚️ Ajustar este tema (arranca en ${s.start} s · estribillo en ${s.chorus} s)</summary><p class="muted">Poné el tema con ▶ o 🎶 y tocá cuando suene la parte justa.</p><div class="row"><button class="btn alt" data-a="setmark" data-v="start">📍 Arranque acá</button><button class="btn alt" data-a="setmark" data-v="chorus">📍 Estribillo acá</button></div><div class="row mt"><button class="btn ghost" data-a="nudge" data-v="-5">−5 s</button><button class="btn ghost" data-a="nudge" data-v="5">+5 s</button></div><p class="muted">Los botones ±5 s mueven el arranque.</p></details>`;
   h += `<div class="card"><h2>Puntos</h2>${ranking(sc).map(p => `<div class="pl"><div class="n">${esc(p)}</div><div class="val">${sc[p]}</div></div>`).join('')}</div>`;
-  return h + footer('cancion', 'Editar temas') + navBar(i, L.length);
+  return h + lastCard(L, i, 'cancion') + footer('cancion', 'Editar temas') + navBar(i, L.length);
 }
 
 const COL = ['#ff2bd6', '#39ff14', '#00e5ff', '#fff200', '#ff8c00', '#b04bff', '#ff4d6d', '#00ffa3', '#ffffff', '#7cc4ff'];
@@ -500,7 +513,7 @@ function vAjustes() {
 <div class="card"><h2>👨‍👩‍👧 Invitados del domingo</h2><p class="muted">Chicos y papás, uno por línea. Juegan el circuito del domingo y los virales, pero no suman a la tabla.</p><textarea id="gu" style="min-height:200px">${esc(S.guests.join('\n'))}</textarea></div>
 <button class="btn full" data-a="savePlayers">Guardar</button>
 <div class="card mt"><h2>🧹 Reiniciar</h2><p class="muted">"Borrar puntajes" deja preguntas, temas, equipos y nombres como están.</p><div class="row"><button class="btn ghost" data-a="resetScores">Borrar puntajes</button><button class="btn ghost" data-a="resetAll">Todo a cero</button></div></div>
-<p class="muted">Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 22</p>`;
+<p class="muted">Si corregís un nombre, sus puntos pasan al nombre nuevo. Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 23</p>`;
 }
 
 function vEdit(g) {
@@ -628,10 +641,18 @@ const A = {
   raceclr(k) { const m = S.cmode; if (sw && sw.m === m && sw.k === Number(k)) return; if (S.race[m][k] && S.race[m][k].ms != null && !confirm('¿Borrar el tiempo de este equipo?')) return; delete S.race[m][k]; save(); render(); },
   savePlayers() {
     const lines = id => [...new Set($(id).value.split('\n').map(x => x.trim()).filter(Boolean))];
-    const p = lines('pl'); if (!p.length) return; S.players = p; S.guests = lines('gu').filter(x => !p.includes(x)); save(); toast('Guardado ✔'); go('home');
+    const p = lines('pl'); if (!p.length) { toast('Tiene que haber al menos una chica'); return; }
+    const g = lines('gu').filter(x => !p.includes(x));
+    const renames = [];
+    [[S.players, p], [S.guests, g]].forEach(([viejo, nuevo]) => { if (viejo.length === nuevo.length) viejo.forEach((n, i) => { if (n !== nuevo[i] && !nuevo.includes(n)) renames.push([n, nuevo[i]]); }); });
+    renames.forEach(([a, b]) => renameEverywhere(a, b));
+    S.players = p; S.guests = g;
+    const ok = new Set([...p, ...g]);
+    Object.values(SLOTS).forEach(c => c.set(c.get().map(t => t.filter(x => ok.has(x))).filter(t => t.length)));
+    save(); toast(renames.length ? 'Guardado ✔ (los puntos pasaron al nombre nuevo)' : 'Guardado ✔'); go('home');
   },
   saveList(g) { S.lists[g] = parseList(g, $('ed').value); if (S.idx[g] != null) S.idx[g] = 0; if (g === 'cancion') prep.id = null; save(); toast('Guardado ✔'); go(g === 'viralesSab' ? 'g:virales' : 'g:' + g); },
-  resetScores() { if (!confirm('¿Borrar todos los puntajes?')) return; S.marks = { conoce: {}, quiz: {}, cancion: {} }; S.race = { sab: {}, dom: {} }; S.jury = { sab: {}, dom: {} }; S.cnt = { clasicos: {} }; S.idx = { conoce: 0, quiz: 0, cancion: 0 }; save(); toast('Puntajes borrados'); go('home'); },
+  resetScores() { if (!confirm('¿Borrar todos los puntajes?')) return; lastRun = null; S.marks = { conoce: {}, quiz: {}, cancion: {} }; S.race = { sab: {}, dom: {} }; S.jury = { sab: {}, dom: {} }; S.cnt = { clasicos: {} }; S.idx = { conoce: 0, quiz: 0, cancion: 0 }; save(); toast('Puntajes borrados'); go('home'); },
   resetAll() { if (!confirm('¿Volver TODO a como estaba al principio?')) return; S = fresh(); save(); go('home'); }
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; A[b.dataset.a](b.dataset.v, b.dataset.p, b); });
