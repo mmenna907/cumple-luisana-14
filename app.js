@@ -82,14 +82,14 @@ viralesSab: `💃 Trend "Acelerada": coreo en grupo copiando el video paso por p
 🖤 Baile de Merlina / Wednesday (Bloody Mary) | https://youtube.com/shorts/lxl-SHciPbU
 ☕ Trend de "Espresso" (Sabrina Carpenter) | https://youtube.com/shorts/ACexW6QRecE
 💘 Coreo de "Cupido" (Tini) | https://youtube.com/shorts/Rat6atFYKSU`,
-circuito: `🌀 Dar 5 vueltas con la frente apoyada en un palo de escoba y correr mareada hasta el cono
-🐧 Caminar como pingüino con un globo entre las rodillas hasta la línea
-🥄 Llevar un limón en una cuchara agarrada con la boca (si se cae, vuelve a empezar)
-🍪 Pasar una galletita de la frente a la boca sin usar las manos
-🎯 Embocar 3 pelotitas en un balde desde 2 metros
-🐸 Saltos de rana hasta la línea
-🥤 Armar una torre de 6 vasos y desarmarla
-💦 Llenar una botella con una esponja mojada en la pileta`
+circuito: `🌀 Dar 5 vueltas con la frente apoyada en un palo de escoba y correr mareada hasta el cono | https://youtube.com/shorts/CEnExxuoGkQ
+🐧 Caminar como pingüino con un globo entre las rodillas hasta la línea | https://youtube.com/shorts/GTTvAjQV1K0
+🥄 Llevar un limón en una cuchara agarrada con la boca (si se cae, vuelve a empezar) | https://youtube.com/shorts/16-aBE9L1wg
+🍪 Pasar una galletita de la frente a la boca sin usar las manos | https://youtube.com/shorts/9l7W7Ztjxgo
+🎯 Embocar 3 pelotitas en un balde desde 2 metros | https://youtube.com/shorts/fBxvTxoS2y0
+🐸 Saltos de rana hasta la línea | https://youtube.com/shorts/ymvemYCBXVU
+🥤 Armar una pirámide de 6 vasos y desarmarla | https://youtube.com/shorts/Hvx_h82FjAQ
+💦 Llenar una botella con una esponja mojada en la pileta | https://youtube.com/shorts/14V54h6tcIc`
 };
 const WORDS = ['Messi', 'Taylor Swift', 'Shrek', 'Barbie', 'Harry Potter', 'Spider-Man', 'Elsa (Frozen)', 'Bad Bunny', 'Tini', 'Stitch', 'Merlina', 'Un Minion', 'Bob Esponja', 'Moana', 'Dibu Martínez', 'Shakira', 'Pikachu', 'La Sirenita', 'Un dinosaurio', 'Una influencer haciendo un unboxing', 'Alguien que pisó un Lego', 'Grabar un TikTok', 'Sacarse una selfie', 'Perder el colectivo', 'Cocinar una pizza', 'Un gato tirando cosas de la mesa', 'Hacer un asado', 'Una profe enojada', 'Bailar en una fiesta de 15', 'Dormirse en clase', 'Ir al dentista', 'Surfear', 'Un pingüino', 'Ser modelo en una pasarela', 'Tirarse a la pileta', 'Una guerra de espuma'];
 const CLASSICS = [
@@ -204,7 +204,7 @@ function fresh() {
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.players ? s : null; } catch (e) { return null; } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* sin almacenamiento: sigue en memoria */ } }
 let S = load() || fresh();
-const CONTENIDO = 4;
+const CONTENIDO = 5;
 if ((S.contenido || 1) < CONTENIDO) {
   const f = fresh();
   for (const g of ['conoce', 'quiz']) if (!Object.keys(S.marks[g]).length) { S.lists[g] = f.lists[g]; S.idx[g] = 0; }
@@ -433,7 +433,7 @@ function vCircuito() {
   const m = S.cmode, pairs = S.pairs[m], R = S.race[m], rank = raceRank(m);
   let h = helpBox('circuito_' + m, !pairs.length);
   h += `<div class="row" style="margin-bottom:12px"><button class="btn ${m === 'sab' ? '' : 'ghost'}" data-a="cmode" data-v="sab">☀️ Sábado · chicas</button><button class="btn ${m === 'dom' ? '' : 'ghost'}" data-a="cmode" data-v="dom">🍖 Domingo · todos</button></div>`;
-  h += `<details class="card"><summary>📍 Estaciones</summary>${S.lists.circuito.map((x, i) => `<p>${i + 1}. ${esc(x.q)}</p>`).join('')}<button class="btn ghost full" data-a="go" data-v="edit:circuito">✏️ Cambiar estaciones (las del video de Selva)</button></details>`;
+  h += `<details class="card"><summary>📍 Estaciones</summary>${S.lists.circuito.map((x, i) => `<p>${i + 1}. ${esc(x.q)}${x.a ? ` <a href="${esc(x.a)}" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:700">🎬 Ver cómo es</a>` : ''}</p>`).join('')}<div class="row"><button class="btn wa" data-a="shareStations">📲 Mandar estaciones</button><button class="btn ghost" data-a="go" data-v="edit:circuito">✏️ Cambiar</button></div></details>`;
   h += `<div class="card timer"><div class="tnum" id="swn">${sw ? '' : '0:00.0'}</div><div class="tlab">${sw ? 'Corre: Equipo ' + (sw.k + 1) + (sw.m !== m ? ' (' + (sw.m === 'sab' ? 'sábado' : 'domingo') + ')' : '') : 'Cronómetro'}</div></div>`;
   h += teamBuilder('circ_' + m);
   if (!pairs.length) return h;
@@ -499,11 +499,11 @@ function vAjustes() {
 <div class="card"><h2>👨‍👩‍👧 Invitados del domingo</h2><p class="muted">Chicos y papás, uno por línea. Juegan el circuito del domingo y los virales, pero no suman a la tabla.</p><textarea id="gu" style="min-height:200px">${esc(S.guests.join('\n'))}</textarea></div>
 <button class="btn full" data-a="savePlayers">Guardar</button>
 <div class="card mt"><h2>🧹 Reiniciar</h2><p class="muted">"Borrar puntajes" deja preguntas, temas, equipos y nombres como están.</p><div class="row"><button class="btn ghost" data-a="resetScores">Borrar puntajes</button><button class="btn ghost" data-a="resetAll">Todo a cero</button></div></div>
-<p class="muted">Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 20</p>`;
+<p class="muted">Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 21</p>`;
 }
 
 function vEdit(g) {
-  const hint = { quiz: 'Formato: <b>pregunta | respuesta</b>', virales: 'Ronda del domingo (con papás). Formato: <b>consigna | link del video de ejemplo</b> (el link es opcional)', viralesSab: 'Ronda del sábado (chicas). Formato: <b>consigna | link del video de ejemplo</b> (el link es opcional)', cancion: 'Formato: <b>Título | link o ID de YouTube | arranque (s) | estribillo (s)</b>' }[g] || 'Una por línea.';
+  const hint = { quiz: 'Formato: <b>pregunta | respuesta</b>', virales: 'Ronda del domingo (con papás). Formato: <b>consigna | link del video de ejemplo</b> (el link es opcional)', circuito: 'Formato: <b>estación | link del video que muestra cómo es</b> (el link es opcional)', viralesSab: 'Ronda del sábado (chicas). Formato: <b>consigna | link del video de ejemplo</b> (el link es opcional)', cancion: 'Formato: <b>Título | link o ID de YouTube | arranque (s) | estribillo (s)</b>' }[g] || 'Una por línea.';
   return `<div class="card"><h2>✏️ Editar</h2><p class="muted">${hint}</p><textarea id="ed">${esc(listText(g, S.lists[g]))}</textarea><button class="btn full mt" data-a="saveList" data-v="${g}">Guardar</button></div>`;
 }
 
@@ -565,6 +565,7 @@ const A = {
   shareTeams() { shareText('👥 EQUIPOS · Cumple 14 de Luisana\n\n' + S.teams.map((t, k) => `${['🩷', '💚', '💙', '💛'][k]} ${teamName(k)}: ${t.join(', ')}`).join('\n')); },
   cmode(v) { S.cmode = v; save(); render(); },
   vmode(v) { S.vmode = v; save(); render(); },
+  shareStations() { shareText('🏃 CIRCUITO DE COORDINACIÓN · Cumple 14 de Luisana\n\n' + S.lists.circuito.map((x, i) => `${i + 1}. ${x.q}${x.a ? '\n   🎬 ' + x.a : ''}`).join('\n\n')); },
   mkg(v) {
     const [slot, n] = v.split('|'), c = SLOTS[slot];
     if (c.busy() && !confirm('Se borran los tiempos o notas ya cargados de este juego. ¿Rearmar los equipos?')) return;
