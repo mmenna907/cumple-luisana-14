@@ -45,8 +45,10 @@ main{max-width:640px;margin:0 auto;padding:14px 12px 96px}
 .timer{text-align:center}
 .tnum{font-size:64px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 10px var(--pink),0 0 24px var(--pink)}
 .tlab{color:var(--muted);min-height:20px}
-#ytwrap{display:none;position:relative;max-width:640px;margin:12px auto 0;width:calc(100% - 24px);aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000}
-#ytwrap iframe,#yt{width:100%;height:100%;display:block}
+#ytwrap{display:none;position:relative;max-width:640px;margin:12px auto 0;width:calc(100% - 24px);height:64px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000}
+#ytwrap iframe,#yt{width:100%;height:200px;display:block}
+#ytwrap.peek{height:auto;aspect-ratio:16/9}
+#ytwrap.peek iframe,#ytwrap.peek #yt{height:100%}
 #ytcover{position:absolute;inset:0;background:#150c22;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;color:var(--muted)}
 #ytwrap.peek #ytcover{display:none}
 .st{font-weight:700;margin:4px 0 0}
@@ -81,3 +83,4 @@ h2{font-size:18px;margin:2px 0 10px}
 .lnk{background:none;border:0;color:var(--cyan);font:inherit;font-weight:700;padding:4px 0;text-align:left}
 button.chip{background:transparent;font:inherit;font-size:14px;font-weight:700}
 .chip.sel{background:var(--cyan);color:#0a0612}
+button,a,select,summary{touch-action:manipulation}

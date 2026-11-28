@@ -1,5 +1,5 @@
 // Con señal, siempre trae la versión nueva (espera hasta 4 s); sin señal, abre la guardada.
-const VERSION = 'cumple-v21';
+const VERSION = 'cumple-v22';
 const ARCHIVOS = ['./', 'style.css', 'app.js', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', e => {

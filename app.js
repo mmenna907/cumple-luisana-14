@@ -240,15 +240,16 @@ function gameScores(g) {
 function totals() { const all = {}; SCORED.forEach(g => all[g] = gameScores(g)); const t = {}; S.players.forEach(p => t[p] = Math.round(SCORED.reduce((s, g) => s + all[g][p], 0) * 10) / 10); return { all, t }; }
 const medal = i => ['🥇', '🥈', '🥉'][i] || (i + 1) + '.';
 const ranking = sc => S.players.slice().sort((a, b) => sc[b] - sc[a]);
+const posOf = (sc, p) => 1 + S.players.filter(q => sc[q] > sc[p]).length;
 
 /* ================== COMPARTIR ================== */
 function shareText(text) { if (navigator.share) navigator.share({ text }).catch(() => {}); else location.href = 'https://wa.me/?text=' + encodeURIComponent(text); }
 function copyText(text) { (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast('Copiado ✔')).catch(() => prompt('Copiá el texto:', text)); }
-function gameText(g) { const sc = gameScores(g); return `${GAMES[g].e} ${GAMES[g].n}\n🎂 *Cumple 14 Luisana*\n\n` + ranking(sc).map((p, i) => `${medal(i)} ${p}: ${sc[p]} pts`).join('\n'); }
+function gameText(g) { const sc = gameScores(g); return `${GAMES[g].e} ${GAMES[g].n}\n🎂 *Cumple 14 Luisana*\n\n` + ranking(sc).map(p => `${medal(posOf(sc, p) - 1)} ${p}: ${sc[p]} pts`).join('\n'); }
 function lbText() {
   const { all, t } = totals();
   return `✨🎂 *CUMPLE 14 LUISANA* 🎂✨\n💜 Tabla de puntos\n\n` +
-    ranking(t).map((p, i) => { const d = SCORED.filter(g => all[g][p]).map(g => `${GAMES[g].e} ${all[g][p]}`).join(' · '); return `${medal(i)} *${p}* — ${t[p]} pts${d ? '\n      ' + d : ''}`; }).join('\n\n') +
+    ranking(t).map(p => { const i = posOf(t, p) - 1; const d = SCORED.filter(g => all[g][p]).map(g => `${GAMES[g].e} ${all[g][p]}`).join(' · '); return `${medal(i)} *${p}* — ${t[p]} pts${d ? '\n      ' + d : ''}`; }).join('\n\n') +
     `\n\n${SCORED.map(g => GAMES[g].e + ' ' + GAMES[g].s).join(' · ')}\n🔥 ¡Sigue la competencia!`;
 }
 
@@ -333,7 +334,7 @@ function history(p) {
   return H;
 }
 function vPlayer(p) {
-  const { all, t } = totals(), pos = ranking(t).indexOf(p), H = history(p);
+  const { all, t } = totals(), pos = posOf(t, p) - 1, H = history(p);
   let h = `<div class="card hero"><div class="glow">${esc(p)}</div><div class="podium">${medal(pos)} ${t[p]} puntos</div><p class="muted">Va ${pos + 1}.ª de ${S.players.length}</p></div>`;
   h += `<div class="card"><h2>Por juego</h2>${SCORED.map(g => `<div class="pl"><div class="n">${GAMES[g].e} ${GAMES[g].s}</div><div class="val">${all[g][p]}</div></div>`).join('')}</div>`;
   SCORED.forEach(g => {
@@ -344,7 +345,7 @@ function vPlayer(p) {
   return h + `<div class="row"><button class="btn wa" data-a="sharePlayer" data-v="${esc(p)}">📲 Mandar su detalle</button><button class="btn ghost" data-a="go" data-v="lb">🏆 Tabla</button></div>`;
 }
 function playerText(p) {
-  const { all, t } = totals(), pos = ranking(t).indexOf(p), H = history(p);
+  const { all, t } = totals(), pos = posOf(t, p) - 1, H = history(p);
   let s = `✨🎂 *CUMPLE 14 LUISANA* 🎂✨\n💜 Puntos de *${p}*: ${t[p]} (${pos + 1}.º puesto)\n`;
   SCORED.forEach(g => { if (!H[g].length) return; s += `\n${GAMES[g].e} *${GAMES[g].n}*: ${all[g][p]}\n` + H[g].map(x => `   ${sg(x.v)}  ${x.txt}`).join('\n') + '\n'; });
   return s;
@@ -352,8 +353,8 @@ function playerText(p) {
 
 /* ================== VISTAS ================== */
 function vHome() {
-  const { t } = totals(); const lead = ranking(t)[0];
-  let h = `<div class="card hero"><div class="glow">✨ CUMPLE 14 DE LUISANA ✨</div><div class="chips">${S.players.map(p => `<button class="chip" data-a="go" data-v="p:${esc(p)}">${esc(p)} · ${t[p]}</button>`).join('')}</div>${t[lead] ? `<p class="muted" style="margin:8px 0 0">Va ganando: <b>${esc(lead)}</b> 👑</p>` : ''}</div>`;
+  const { t } = totals(); const top = Math.max(...S.players.map(p => t[p])); const leads = S.players.filter(p => t[p] === top);
+  let h = `<div class="card hero"><div class="glow">✨ CUMPLE 14 DE LUISANA ✨</div><div class="chips">${S.players.map(p => `<button class="chip" data-a="go" data-v="p:${esc(p)}">${esc(p)} · ${t[p]}</button>`).join('')}</div>${top > 0 ? `<p class="muted" style="margin:8px 0 0">${leads.length > 1 ? 'Van ganando' : 'Va ganando'}: <b>${leads.map(esc).join(' y ')}</b> 👑</p>` : ''}</div>`;
   h += `<div class="row"><button class="btn alt" data-a="go" data-v="lb">🏆 Tabla</button></div>`;
   DAYS.forEach(([d, items]) => {
     h += `<div class="day">${d}</div>`;
@@ -388,7 +389,7 @@ function vCancion() {
   const i = S.idx.cancion = Math.min(S.idx.cancion || 0, L.length - 1), s = L[i], m = S.marks.cancion[i] || {}, sc = gameScores('cancion');
   let h = helpBox('cancion', isFresh('cancion')) + teamBuilder('cancion') + `<div class="card"><div class="counter"><span>Tema ${i + 1} de ${L.length}</span><button class="btn ghost" style="min-height:36px;padding:4px 10px;font-size:14px" data-a="peek">👁 Ver/tapar video</button></div>
   <div class="q">🎵 ${esc(s.q)}</div><p class="st" id="ytst">${esc(ytMsg)}</p></div>`;
-  h += timerBox(`<button class="btn big" data-a="play">▶ 10 s</button><button class="btn alt big" data-a="answer">🎤 5 s</button><button class="btn alt big" data-a="chorus">🎶 Estribillo</button><button class="btn big" data-a="full" style="flex-basis:100%">🔊 Que siga sonando</button>`);
+  h += `<div class="card timer"><div class="tnum" id="tnum">–</div><div class="tlab" id="tlab"></div><div class="row mt"><button class="btn big" data-a="play">▶ 10 s</button><button class="btn alt big" data-a="answer">🎤 5 s</button></div><div class="row mt"><button class="btn alt" data-a="chorus">🎶 Estribillo</button><button class="btn alt" data-a="full">🔊 Que siga</button><button class="btn ghost" data-a="stop" style="flex:0 0 60px">■</button></div></div>`;
   h += `<div class="card"><h2>¿Qué equipo apretó?</h2>${S.teams.map((t, k) => `<div class="pl"><div class="n">${dot(k)}${teamName(k)}<small>${t.map(esc).join(', ')}</small></div><button class="mk ok ${m[k] && m[k].r === 'ok' ? 'on' : ''}" data-a="tmark" data-v="ok" data-p="${k}">✅</button><button class="mk no ${m[k] && m[k].r === 'no' ? 'on' : ''}" data-a="tmark" data-v="no" data-p="${k}">❌</button></div>`).join('')}</div>`;
   h += `<details class="card"><summary>🎚️ Ajustar este tema (arranca en ${s.start} s · estribillo en ${s.chorus} s)</summary><p class="muted">Poné el tema con ▶ o 🎶 y tocá cuando suene la parte justa.</p><div class="row"><button class="btn alt" data-a="setmark" data-v="start">📍 Arranque acá</button><button class="btn alt" data-a="setmark" data-v="chorus">📍 Estribillo acá</button></div><div class="row mt"><button class="btn ghost" data-a="nudge" data-v="-5">−5 s</button><button class="btn ghost" data-a="nudge" data-v="5">+5 s</button></div><p class="muted">Los botones ±5 s mueven el arranque.</p></details>`;
   h += `<div class="card"><h2>Puntos</h2>${ranking(sc).map(p => `<div class="pl"><div class="n">${esc(p)}</div><div class="val">${sc[p]}</div></div>`).join('')}</div>`;
@@ -414,7 +415,7 @@ function makeGroups(slot, size) {
   G.forEach((x, i) => g[i % n].push(x)); H.forEach((x, i) => g[(i + G.length) % n].push(x));
   return g;
 }
-let pick = null;
+let pick = null, lastRun = null;
 function teamBuilder(slot) {
   const c = SLOTS[slot], G = c.get(), key = 'tb_' + slot;
   if (!(key in rulesOpen)) rulesOpen[key] = !G.length;
@@ -434,13 +435,13 @@ function vCircuito() {
   let h = helpBox('circuito_' + m, !pairs.length);
   h += `<div class="row" style="margin-bottom:12px"><button class="btn ${m === 'sab' ? '' : 'ghost'}" data-a="cmode" data-v="sab">☀️ Sábado · chicas</button><button class="btn ${m === 'dom' ? '' : 'ghost'}" data-a="cmode" data-v="dom">🍖 Domingo · todos</button></div>`;
   h += `<details class="card"><summary>📍 Estaciones</summary>${S.lists.circuito.map((x, i) => `<p>${i + 1}. ${esc(x.q)}${x.a ? ` <a href="${esc(x.a)}" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:700">🎬 Ver cómo es</a>` : ''}</p>`).join('')}<div class="row"><button class="btn wa" data-a="shareStations">📲 Mandar estaciones</button><button class="btn ghost" data-a="go" data-v="edit:circuito">✏️ Cambiar</button></div></details>`;
-  h += `<div class="card timer"><div class="tnum" id="swn">${sw ? '' : '0:00.0'}</div><div class="tlab">${sw ? 'Corre: Equipo ' + (sw.k + 1) + (sw.m !== m ? ' (' + (sw.m === 'sab' ? 'sábado' : 'domingo') + ')' : '') : 'Cronómetro'}</div></div>`;
+  h += `<div class="card timer"><div class="tnum" id="swn">${sw ? '' : lastRun && lastRun.m === m ? fmtMs(lastRun.ms) : '0:00.0'}</div><div class="tlab">${sw ? 'Corre: Equipo ' + (sw.k + 1) + (sw.m !== m ? ' (' + (sw.m === 'sab' ? 'sábado' : 'domingo') + ')' : '') : lastRun && lastRun.m === m ? '🏁 Llegó el equipo ' + (lastRun.k + 1) : 'Cronómetro'}</div></div>`;
   h += teamBuilder('circ_' + m);
   if (!pairs.length) return h;
   h += `<div class="card"><h2>Cronometrar</h2>${pairs.map((t, k) => { const x = R[k] || {}; const run = sw && sw.m === m && sw.k === k; const pos = rank.indexOf(String(k));
     const info = x.ms != null ? fmtMs(raceTotal(m, k)) + (x.pen ? ` (${x.pen} falta${x.pen > 1 ? 's' : ''})` : '') + (pos >= 0 ? ` · ${medal(pos)}${m === 'sab' ? ' +' + ([5, 3, 2, 1][pos] || 0) : ''}` : '') : (x.pen ? x.pen + ' falta(s)' : '');
     return `<div class="pl"><div class="n">${pdot(k)}${t.map(esc).join(' + ')}<small>${info || 'Equipo ' + (k + 1)}</small></div>
-    ${run ? `<button class="btn" data-a="swstop">■ Llegó</button>` : `<button class="btn alt" data-a="swgo" data-v="${k}" ${sw ? 'disabled' : ''}>▶ Largar</button>`}<button class="mk sm" data-a="pen" data-v="${k}" title="Falta +5 s">+5</button><button class="mk sm" data-a="raceclr" data-v="${k}" title="Borrar tiempo">↺</button></div>`; }).join('')}</div>`;
+    ${run ? `<button class="btn" data-a="swstop">■ Llegó</button>` : x.ms != null ? `<button class="btn ghost" disabled>✔ Llegó</button>` : `<button class="btn alt" data-a="swgo" data-v="${k}" ${sw ? 'disabled' : ''}>▶ Largar</button>`}<button class="mk sm" data-a="pen" data-v="${k}" title="Falta +5 s">+5</button><button class="mk sm" data-a="raceclr" data-v="${k}" title="Borrar tiempo">↺</button></div>`; }).join('')}</div>`;
   h += `<div class="row"><button class="btn ghost" data-a="shareRace">📲 Compartir</button></div>`;
   return h;
 }
@@ -484,8 +485,8 @@ function vTeams() {
 
 function vLb() {
   const { all, t } = totals(), r = ranking(t);
-  let h = `<details class="card rules"><summary>📣 Para la premiación</summary><ol class="read"><li>Anunciá del último puesto al primero, despacito, para darle suspenso.</li><li>Antes del podio: "Y ahora… ¡las tres mejores del cumple!"</li><li>Al final, mandá la tabla al grupo con el botón de WhatsApp.</li></ol></details><div class="card hero"><div class="glow" style="font-size:20px">🏆 TABLA GENERAL</div>${r.slice(0, 3).map((p, i) => `<div class="podium">${medal(i)} ${esc(p)} · ${t[p]}</div>`).join('')}</div>`;
-  h += `<div class="card" style="overflow-x:auto"><table><tr><th>#</th>${SCORED.map(g => `<th>${GAMES[g].e}</th>`).join('')}<th>Total</th></tr>${r.map((p, i) => `<tr><td><button class="lnk" data-a="go" data-v="p:${esc(p)}">${i + 1}. ${esc(p)} ›</button></td>${SCORED.map(g => `<td>${all[g][p]}</td>`).join('')}<td class="tot">${t[p]}</td></tr>`).join('')}</table><p class="muted">${SCORED.map(g => GAMES[g].e + ' ' + GAMES[g].s).join(' · ')}</p><p class="muted">👆 Tocá un nombre para ver en qué sumó cada punto.</p></div>`;
+  let h = `<details class="card rules"><summary>📣 Para la premiación</summary><ol class="read"><li>Anunciá del último puesto al primero, despacito, para darle suspenso.</li><li>Antes del podio: "Y ahora… ¡las tres mejores del cumple!"</li><li>Al final, mandá la tabla al grupo con el botón de WhatsApp.</li></ol></details><div class="card hero"><div class="glow" style="font-size:20px">🏆 TABLA GENERAL</div>${r.filter(p => posOf(t, p) <= 3 && t[p] > 0).map(p => `<div class="podium">${medal(posOf(t, p) - 1)} ${esc(p)} · ${t[p]}</div>`).join('')}</div>`;
+  h += `<div class="card" style="overflow-x:auto"><table><tr><th>#</th>${SCORED.map(g => `<th>${GAMES[g].e}</th>`).join('')}<th>Total</th></tr>${r.map((p, i) => `<tr><td><button class="lnk" data-a="go" data-v="p:${esc(p)}">${posOf(t, p)}. ${esc(p)} ›</button></td>${SCORED.map(g => `<td>${all[g][p]}</td>`).join('')}<td class="tot">${t[p]}</td></tr>`).join('')}</table><p class="muted">${SCORED.map(g => GAMES[g].e + ' ' + GAMES[g].s).join(' · ')}</p><p class="muted">👆 Tocá un nombre para ver en qué sumó cada punto.</p></div>`;
   return h + `<div class="row"><button class="btn wa" data-a="shareLb">📲 WhatsApp</button><button class="btn ghost" data-a="copyLb">📋 Copiar</button></div>`;
 }
 
@@ -499,7 +500,7 @@ function vAjustes() {
 <div class="card"><h2>👨‍👩‍👧 Invitados del domingo</h2><p class="muted">Chicos y papás, uno por línea. Juegan el circuito del domingo y los virales, pero no suman a la tabla.</p><textarea id="gu" style="min-height:200px">${esc(S.guests.join('\n'))}</textarea></div>
 <button class="btn full" data-a="savePlayers">Guardar</button>
 <div class="card mt"><h2>🧹 Reiniciar</h2><p class="muted">"Borrar puntajes" deja preguntas, temas, equipos y nombres como están.</p><div class="row"><button class="btn ghost" data-a="resetScores">Borrar puntajes</button><button class="btn ghost" data-a="resetAll">Todo a cero</button></div></div>
-<p class="muted">Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 21</p>`;
+<p class="muted">Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 22</p>`;
 }
 
 function vEdit(g) {
@@ -517,6 +518,7 @@ function render() {
   else if (view.startsWith('edit:')) { t = '✏️ Editar'; h = vEdit(view.slice(5)); }
   else { t = TITLES[view]; h = { home: vHome, lb: vLb, espuma: vEspuma, ajustes: vAjustes, teams: vTeams }[view](); }
   $('title').textContent = t; $('app').innerHTML = h; $('back').classList.toggle('hidden', view === 'home');
+  $('back').dataset.v = view.startsWith('p:') ? 'lb' : view.startsWith('edit:') ? (view === 'edit:viralesSab' ? 'g:virales' : 'g:' + view.slice(5)) : 'home';
   const inSong = view === 'g:cancion' && S.teams.length && S.lists.cancion.length;
   $('ytwrap').style.display = inSong ? 'block' : 'none';
   if (inSong) { ensureYT(); if (ytReady) preload(); }
@@ -537,6 +539,7 @@ const A = {
   tmark(v, k) {
     const i = S.idx.cancion; const m = S.marks.cancion[i] || (S.marks.cancion[i] = {});
     if (m[k] && m[k].r === v) { delete m[k]; save(); render(); return; }
+    if (v === 'ok') for (const o in m) if (o !== String(k) && m[o].r === 'ok') delete m[o];
     m[k] = { r: v, who: S.teams[k].slice() }; save();
     if (v === 'ok') { stopTimer(true); if (P && ytReady && ytMode === 'play') P.pauseVideo(); toast(`+1 equipo ${teamName(k)} 🎉 ¿Que siga sonando?`); render(); }
     else { toast(`−1 equipo ${teamName(k)}`); render(); }
@@ -620,7 +623,7 @@ const A = {
     const prev = S.race[m][k]; S.race[m][k] = { ms: null, pen: prev && prev.ms == null ? prev.pen || 0 : 0, who: S.pairs[m][k].slice() };
     sw = { m, k, t0: Date.now(), iv: setInterval(swTick, 100) }; beep(520, .2); render();
   },
-  swstop() { if (!sw) return; const ms = Date.now() - sw.t0; clearInterval(sw.iv); S.race[sw.m][sw.k].ms = ms; save(); sw = null; beep(990, .4); render(); },
+  swstop() { if (!sw) return; const ms = Date.now() - sw.t0; clearInterval(sw.iv); S.race[sw.m][sw.k].ms = ms; lastRun = { m: sw.m, k: sw.k, ms }; save(); sw = null; beep(990, .4); render(); },
   pen(k) { const m = S.cmode; const x = S.race[m][k] || (S.race[m][k] = { ms: null, pen: 0, who: S.pairs[m][k].slice() }); x.pen = (x.pen || 0) + 1; save(); toast(`Falta para el equipo ${Number(k) + 1} (+5 s)`); render(); },
   raceclr(k) { const m = S.cmode; if (sw && sw.m === m && sw.k === Number(k)) return; if (S.race[m][k] && S.race[m][k].ms != null && !confirm('¿Borrar el tiempo de este equipo?')) return; delete S.race[m][k]; save(); render(); },
   savePlayers() {
