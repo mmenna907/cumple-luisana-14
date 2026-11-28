@@ -135,8 +135,9 @@ cancion: {
     'El equipo que aprieta primero tiene 5 segundos para decir el nombre del tema o cantarlo.',
     'Si aciertan, cada integrante del equipo suma 1 punto.',
     'Si se equivocan, cada una resta 1 punto y el otro equipo puede intentar. Así que no aprieten de nervios 😉.',
-    'Si nadie lo saca, les pongo el estribillo como ayuda.'],
-  app: '▶ 10 s: suena y corta sola. Cuando aprietan el pulsador, tocá 🎤 5 s. Después marcá el equipo: ✅ pasa solo al tema siguiente; ❌ le da la chance al otro equipo. 🎶 pone el estribillo.' },
+    'Si nadie lo saca, les pongo el estribillo como ayuda.',
+    'Y si ganan, ¡les dejo el tema sonando para que lo canten bien fuerte! 🎤'],
+  app: '▶ 10 s: suena y corta sola. Cuando aprietan el pulsador, tocá 🎤 5 s. Después marcá el equipo: ✅ suma el punto; ❌ le da la chance al otro equipo. 🎶 pone 15 s de estribillo. 🔊 deja el tema sonando desde el estribillo hasta que toques ■ o Siguiente.' },
 quiz: {
   leer: ['Quiz de preguntas rápidas.',
     'Les leo una pregunta y cada una escribe su respuesta en un papelito, sin mirar a las demás.',
@@ -381,7 +382,7 @@ function vCancion() {
   const i = S.idx.cancion = Math.min(S.idx.cancion || 0, L.length - 1), s = L[i], m = S.marks.cancion[i] || {}, sc = gameScores('cancion');
   let h = helpBox('cancion', isFresh('cancion')) + `<div class="card"><div class="counter"><span>Tema ${i + 1} de ${L.length}</span><button class="btn ghost" style="min-height:36px;padding:4px 10px;font-size:14px" data-a="peek">👁 Ver/tapar video</button></div>
   <div class="q">🎵 ${esc(s.q)}</div><p class="st" id="ytst">${esc(ytMsg)}</p></div>`;
-  h += timerBox(`<button class="btn big" data-a="play">▶ 10 s</button><button class="btn alt big" data-a="answer">🎤 5 s</button><button class="btn alt big" data-a="chorus">🎶 Estribillo</button>`);
+  h += timerBox(`<button class="btn big" data-a="play">▶ 10 s</button><button class="btn alt big" data-a="answer">🎤 5 s</button><button class="btn alt big" data-a="chorus">🎶 Estribillo</button><button class="btn big" data-a="full" style="flex-basis:100%">🔊 Que siga sonando</button>`);
   h += `<div class="card"><h2>¿Qué equipo apretó?</h2>${S.teams.map((t, k) => `<div class="pl"><div class="n">${dot(k)}${teamName(k)}<small>${t.map(esc).join(', ')}</small></div><button class="mk ok ${m[k] && m[k].r === 'ok' ? 'on' : ''}" data-a="tmark" data-v="ok" data-p="${k}">✅</button><button class="mk no ${m[k] && m[k].r === 'no' ? 'on' : ''}" data-a="tmark" data-v="no" data-p="${k}">❌</button></div>`).join('')}</div>`;
   h += `<details class="card"><summary>🎚️ Ajustar este tema (arranca en ${s.start} s · estribillo en ${s.chorus} s)</summary><p class="muted">Poné el tema con ▶ o 🎶 y tocá cuando suene la parte justa.</p><div class="row"><button class="btn alt" data-a="setmark" data-v="start">📍 Arranque acá</button><button class="btn alt" data-a="setmark" data-v="chorus">📍 Estribillo acá</button></div><div class="row mt"><button class="btn ghost" data-a="nudge" data-v="-5">−5 s</button><button class="btn ghost" data-a="nudge" data-v="5">+5 s</button></div><p class="muted">Los botones ±5 s mueven el arranque.</p></details>`;
   h += `<div class="card"><h2>Puntos</h2>${ranking(sc).map(p => `<div class="pl"><div class="n">${esc(p)}</div><div class="val">${sc[p]}</div></div>`).join('')}</div>`;
@@ -465,7 +466,7 @@ function vAjustes() {
 <div class="card"><h2>👨‍👩‍👧 Invitados del domingo</h2><p class="muted">Chicos y papás, uno por línea. Juegan el circuito del domingo y los virales, pero no suman a la tabla.</p><textarea id="gu" style="min-height:200px">${esc(S.guests.join('\n'))}</textarea></div>
 <button class="btn full" data-a="savePlayers">Guardar</button>
 <div class="card mt"><h2>🧹 Reiniciar</h2><p class="muted">"Borrar puntajes" deja preguntas, temas, equipos y nombres como están.</p><div class="row"><button class="btn ghost" data-a="resetScores">Borrar puntajes</button><button class="btn ghost" data-a="resetAll">Todo a cero</button></div></div>
-<p class="muted">Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 14</p>`;
+<p class="muted">Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 15</p>`;
 }
 
 function vEdit(g) {
@@ -504,18 +505,24 @@ const A = {
     const i = S.idx.cancion; const m = S.marks.cancion[i] || (S.marks.cancion[i] = {});
     if (m[k] && m[k].r === v) { delete m[k]; save(); render(); return; }
     m[k] = { r: v, who: S.teams[k].slice() }; save();
-    if (v === 'ok') { stopTimer(true); if (P && ytReady) P.pauseVideo(); toast(`+1 equipo ${teamName(k)} 🎉`); render(); setTimeout(() => { if (view === 'g:cancion' && S.idx.cancion === i && i < S.lists.cancion.length - 1) A.nav(1); }, 1100); }
+    if (v === 'ok') { stopTimer(true); if (P && ytReady && ytMode === 'play') P.pauseVideo(); toast(`+1 equipo ${teamName(k)} 🎉 ¿Que siga sonando?`); render(); }
     else { toast(`−1 equipo ${teamName(k)}`); render(); }
   },
-  nav(v) { const g = cur(); for (const k in rulesOpen) rulesOpen[k] = false; S.idx[g] = Math.max(0, Math.min(S.lists[g].length - 1, S.idx[g] + Number(v))); reveal = false; stopTimer(true); save(); render(); scrollTo(0, 0); },
+  nav(v) { const g = cur(); for (const k in rulesOpen) rulesOpen[k] = false; S.idx[g] = Math.max(0, Math.min(S.lists[g].length - 1, S.idx[g] + Number(v))); reveal = false; stopTimer(true); if (P && ytReady && ytMode === 'play') { P.pauseVideo(); ytMode = 'idle'; } save(); render(); scrollTo(0, 0); },
   play() { playFrom(curSong().start, 10, '🎶 ¡Escuchen!'); },
   answer() { if (P && ytReady && ytMode === 'play') { P.pauseVideo(); ytMode = 'idle'; } startTimer(5, '🎤 ¡5 segundos para responder!'); },
   chorus() { playFrom(curSong().chorus, 15, '🎶 Estribillo'); },
+  full() {
+    const s = curSong();
+    if (!ytReady || !s || !s.id || ytErr[s.id]) { toast('Poné el tema desde YT Music'); return; }
+    stopTimer(true); ytMode = 'play'; P.unMute(); P.setVolume(100); P.seekTo(s.chorus, true); P.playVideo();
+    const e = $('tnum'); if (e) { e.textContent = '🔊'; e.style.fontSize = ''; $('tlab').textContent = '¡A cantar! Tocá ■ para cortar'; }
+  },
   peek() { $('ytwrap').classList.toggle('peek'); },
   setmark(v) { if (!ytReady) { toast('YouTube no está conectado'); return; } const s = curSong(); s[v] = Math.max(0, Math.round(P.getCurrentTime()) - 1); if (v === 'start') prep.id = null; save(); toast('Guardado en ' + s[v] + ' s'); render(); },
   nudge(v) { const s = curSong(); s.start = Math.max(0, s.start + Number(v)); prep.id = null; save(); toast('Arranca en ' + s.start + ' s'); render(); },
   timer(v, p, b) { startTimer(Number(v), b.dataset.l); },
-  stop() { stopTimer(); if (P && ytReady && ytMode === 'play') P.pauseVideo(); },
+  stop() { stopTimer(); if (P && ytReady && ytMode === 'play') { P.pauseVideo(); ytMode = 'idle'; } },
   share(g) { shareText(g === 'circuito' ? raceText(S.cmode) : gameText(g)); },
   shareRace() { shareText(raceText(S.cmode)); },
   shareLb() { shareText(lbText()); },
