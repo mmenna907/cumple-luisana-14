@@ -145,19 +145,19 @@ quiz: {
   app: 'Arriba dice a quién le toca. Leé la pregunta, esperá su respuesta, tocá Ver respuesta y marcá ✅ o ❌. Después, Siguiente.' },
 virales_sab: {
   leer: ['Desafío de virales, versión chicas.',
-    'Las voy a dividir en grupos. A cada grupo le mando por WhatsApp un baile viral con el video de ejemplo.',
+    'Las voy a dividir en grupos. A cada grupo le mando por WhatsApp el video del baile viral que tiene que recrear.',
     'Tienen unos minutos para ensayarlo y después lo bailan delante de todos.',
     'El jurado son Selva y Maxi. Cada uno pone una nota del 1 al 10.',
     'Se fijan en que salga igual al video, que estén sincronizadas y en la actitud. ¡Cuanto más se lo crean, mejor!',
     'Cada integrante del grupo suma a la tabla el promedio de las dos notas.'],
-  app: 'Armá los grupos, mandá la consigna con el botón de WhatsApp, largá el timer de ensayo y cargá las notas de Selva y Maxi.' },
+  app: 'Armá los grupos. En cada grupo elegí el viral; si no tiene video, tocá 🔗 Pegar link. Mandáselo con 📲, largá el timer de ensayo y cargá las notas de Selva y Maxi.' },
 virales_dom: {
   leer: ['Desafío de virales, versión familia. Grupos mezclados: chicas, chicos y papás. Acá nadie se salva 😅.',
-    'Cada grupo recibe por WhatsApp un viral gracioso con su video de ejemplo.',
+    'A cada grupo le mando por WhatsApp el video del viral gracioso que tiene que recrear.',
     'Tienen unos minutos para ensayarlo y después lo actúan delante de todos.',
     'Selva y Maxi son el jurado y ponen una nota del 1 al 10. Gana el grupo que más nos haga reír: vale exagerar, disfrazarse y hacer el ridículo.',
     'Las chicas suman a la tabla el promedio de su grupo.'],
-  app: 'Armá los grupos, mandá la consigna por WhatsApp, largá el timer de ensayo y cargá las notas.' },
+  app: 'Armá los grupos. En cada grupo elegí el viral; si no tiene video, tocá 🔗 Pegar link. Mandáselo con 📲, largá el timer de ensayo y cargá las notas.' },
 clasicos: {
   leer: ['Ronda de juegos clásicos para la pijamada.',
     'Les explico cada juego antes de arrancar. En todos se pueden ganar puntos extra para la tabla.'],
@@ -459,7 +459,8 @@ function vVirales() {
     const opt = key => `<select data-c="jury" data-t="${k}" data-j="${key}"><option value="">–</option>${[...Array(10)].map((_, n) => `<option ${String(j[key]) === String(n + 1) ? 'selected' : ''}>${n + 1}</option>`).join('')}</select>`;
     h += `<div class="card team" style="border-left-color:${COL[k]}"><h2>${pdot(k)}Grupo ${k + 1}</h2><p>${t.map(p => S.players.includes(p) ? `<b>${esc(p)}</b>` : esc(p)).join(' · ')}</p>
     <select data-c="viral" data-t="${k}" style="width:100%">${V.map((v, x) => `<option value="${x}" ${S.viral[m][k] === x ? 'selected' : ''}>${v.a ? '🎬 ' : ''}${esc(v.q)}</option>`).join('')}</select>
-    <button class="btn wa full mt" data-a="shareTeam" data-v="${k}">📲 Mandar consigna por WhatsApp</button>
+    ${(() => { const v = V[S.viral[m][k]]; return v && v.a ? `<div class="row mt"><a class="btn ghost" href="${esc(v.a)}" target="_blank" rel="noopener">🎬 Ver video</a><button class="btn ghost" data-a="setlink" data-v="${k}">🔗 Cambiar link</button></div>` : `<p class="muted mt">⚠️ Este viral todavía no tiene video.</p><button class="btn alt full" data-a="setlink" data-v="${k}">🔗 Pegar link del video</button>`; })()}
+    <button class="btn wa full mt" data-a="shareTeam" data-v="${k}">📲 Mandarles el video por WhatsApp</button>
     <div class="row mt" style="align-items:center"><span><b>Selva</b> ${opt('s')}</span><span><b>Maxi</b> ${opt('m')}</span><span class="val" style="flex:1;text-align:right">${juryPts(m, k)}</span></div></div>`;
   });
   return h + footer('virales', 'Editar virales de esta ronda');
@@ -497,7 +498,7 @@ function vAjustes() {
 <div class="card"><h2>👨‍👩‍👧 Invitados del domingo</h2><p class="muted">Chicos y papás, uno por línea. Juegan el circuito del domingo y los virales, pero no suman a la tabla.</p><textarea id="gu" style="min-height:200px">${esc(S.guests.join('\n'))}</textarea></div>
 <button class="btn full" data-a="savePlayers">Guardar</button>
 <div class="card mt"><h2>🧹 Reiniciar</h2><p class="muted">"Borrar puntajes" deja preguntas, temas, equipos y nombres como están.</p><div class="row"><button class="btn ghost" data-a="resetScores">Borrar puntajes</button><button class="btn ghost" data-a="resetAll">Todo a cero</button></div></div>
-<p class="muted">Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 17</p>`;
+<p class="muted">Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 18</p>`;
 }
 
 function vEdit(g) {
@@ -594,7 +595,22 @@ const A = {
     S.vt[m] = vt; S.jury[m] = {}; const vi = shuffle([...VL(m).keys()]); S.viral[m] = {}; vt.forEach((_, k) => S.viral[m][k] = vi[k % vi.length] ?? 0);
     save(); render();
   },
-  shareTeam(k) { const m = S.vmode, v = VL(m)[S.viral[m][k]]; shareText(`📱 DESAFÍO DE VIRALES · Cumple 14 de Luisana\n\nGrupo ${Number(k) + 1}: ${S.vt[m][k].join(', ')}\nLes toca: ${v ? v.q : ''}${v && v.a ? '\n🎬 Ejemplo: ' + v.a : ''}\n\nTienen unos minutos para ensayar. Jurado: Selva y Maxi 🎬`); },
+  shareTeam(k) {
+    const m = S.vmode, v = VL(m)[S.viral[m][k]];
+    if (!v) return;
+    if (!v.a && !confirm('Este viral no tiene video. ¿Mandar solo la consigna?')) return;
+    const video = v.a ? `🎬 Tienen que recrear este video:\n${v.a}\n\n` : '';
+    shareText(`📱 DESAFÍO DE VIRALES · Cumple 14 de Luisana\n\nGrupo ${Number(k) + 1}: ${S.vt[m][k].join(', ')}\n\n${video}✨ ${v.q}\n\nTienen unos minutos para ensayar. Jurado: Selva y Maxi 🏆`);
+  },
+  setlink(k) {
+    const m = S.vmode, v = VL(m)[S.viral[m][k]]; if (!v) return;
+    const url = prompt('Pegá el link del video (TikTok, Instagram o YouTube):', v.a || '');
+    if (url === null) return;
+    const t = url.trim();
+    if (t && !/^https?:\/\/\S+$/.test(t)) { toast('Ese link no parece válido'); return; }
+    if (t) v.a = t; else delete v.a;
+    save(); toast(t ? 'Video guardado ✔' : 'Video borrado'); render();
+  },
   cnt(v, p) { const g = cur(); S.cnt[g][p] = (S.cnt[g][p] || 0) + Number(v); save(); render(); },
   word(v) { word = v === 'l' ? 'ABCDEFGHIJLMNOPRSTUV'[Math.floor(Math.random() * 20)] : WORDS[Math.floor(Math.random() * WORDS.length)]; render(); },
   swgo(k) {
@@ -617,7 +633,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-a]')
 document.addEventListener('change', e => {
   const s = e.target;
   if (s.dataset.c === 'jury') { const m = S.vmode, k = s.dataset.t; const j = S.jury[m][k] || (S.jury[m][k] = {}); j[s.dataset.j] = s.value; j.who = S.vt[m][k].slice(); save(); render(); }
-  if (s.dataset.c === 'viral') { S.viral[S.vmode][s.dataset.t] = Number(s.value); save(); }
+  if (s.dataset.c === 'viral') { S.viral[S.vmode][s.dataset.t] = Number(s.value); save(); render(); }
 });
 document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.k) rulesOpen[d.dataset.k] = d.open; }, true);
 window.addEventListener('beforeunload', e => { if (sw || (T && !T.done)) { e.preventDefault(); e.returnValue = ''; } });
