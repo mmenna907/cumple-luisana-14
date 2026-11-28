@@ -7,48 +7,47 @@ const TEAM = [{ n: 'Rosa', c: '#ff2bd6' }, { n: 'Verde', c: '#39ff14' }, { n: 'A
 
 const DEF = {
 conoce: `Decime 3 famosos con los que Luisana se casaría
-¿Cuál es su comida favorita?
+Si Luisana fuera un animal, ¿cuál sería?
+¿Qué canción canta Luisana en la ducha?
+¿Qué haría Luisana si se cruza a su famoso favorito en la calle?
 Decime 3 cosas que Luisana NUNCA comería
-¿Qué canción no puede dejar de escuchar últimamente?
-¿Cuál es su serie o película favorita?
-¿Quién es su cantante o artista favorito?
-¿A qué le tiene más miedo?
-¿Cuál es su color favorito?
-¿Qué app usa más en el celular?
-Si pudiera viajar a cualquier lugar del mundo, ¿a dónde iría?
-¿Cuál es su manía o costumbre más rara?
-¿Qué superpoder elegiría?
-¿Qué materia del cole odia más?
-¿Cuál es su emoji más usado?
-¿Qué es lo primero que hace al despertarse?
-¿Cuál es su golosina favorita?
-¿Qué le gustaría ser de grande?
-¿Con qué personaje de serie o peli se identifica?
-Decime 3 cosas que siempre tiene en la mochila o cartera
-¿Qué la hace enojar al toque?
-¿Qué haría si ganara un millón de dólares?
-Decime 3 palabras que la describan
+¿Cuál es la comida que Luisana comería todos los días de su vida?
+¿A qué hora se despertaría Luisana un domingo si nadie la llama?
+¿Qué es lo más raro que Luisana comió en su vida?
+¿A qué le tiene más miedo Luisana? (vale reírse)
+¿Cuál es el emoji que más usa Luisana?
+¿Qué app abre Luisana apenas se despierta?
+Si Luisana ganara un millón de dólares, ¿en qué gasta lo primero?
+¿Cuál es la frase que Luisana dice todo el tiempo?
+¿Qué superpoder elegiría Luisana?
+¿Qué personaje de serie o peli sería Luisana?
+¿Qué es lo que más la hace enojar al toque?
+¿Cuál fue el momento más vergonzoso de Luisana que se pueda contar?
+Si Luisana fuera profe, ¿qué materia daría? ¿Y qué materia prohibiría?
+¿Qué haría Luisana en un día entero sin celular?
+Decime 3 palabras que describan a Luisana
 ¿Dulce o salado? ¿Playa o montaña? ¿Perro o gato? (tiene que acertar las 3)
-¿Cuál fue el mejor regalo que recibió?
-¿Qué momento vergonzoso de Luisana se puede contar?`,
-quiz: `¿De qué país es Bad Bunny? | Puerto Rico
-¿En qué año ganó Argentina su tercer Mundial? | 2022 (Qatar)
-¿Cómo se llama el productor argentino famoso por sus "Music Sessions"? | Bizarrap
-¿Quién canta "Espresso"? | Sabrina Carpenter
-¿Qué cantante hizo la gira "The Eras Tour"? | Taylor Swift
-¿Cómo se llama la emoción naranja nueva de "Intensamente 2"? | Ansiedad
-¿Cómo se llama la escuela de magia de Harry Potter? | Hogwarts
+¿Qué baile de TikTok sabe Luisana de memoria?`,
+quiz: `Si un gallo pone un huevo en la punta del techo, ¿para qué lado cae? | ¡Para ningún lado! Los gallos no ponen huevos 🐓
+¿Qué pesa más: un kilo de plumas o un kilo de piedras? | Pesan lo mismo: ¡un kilo!
+¿Cuántos meses del año tienen 28 días? | ¡Todos!
+Si en una carrera pasás a la que va segunda, ¿en qué puesto quedás? | Segunda (no primera 😏)
+¿Qué cosa se moja mientras más seca? | La toalla
+¿Qué tiene dientes pero no muerde? | El peine
+¿Cuántos corazones tiene un pulpo? | Tres 🐙
+¿De qué color es la sangre de un pulpo? | Azul
+¿Por qué los flamencos son rosas? | Por lo que comen (camarones y algas)
+¿Cuántos huesos tiene un tiburón? | ¡Ninguno! Su esqueleto es de cartílago
+¿Qué parte de un perro es única, como nuestra huella digital? | La nariz 🐶
+¿Qué animal NO puede saltar? | El elefante 🐘
+¿Qué mascota tiene Bob Esponja? | Gary, un caracol
+¿Qué animal es Patricio, el amigo de Bob Esponja? | Una estrella de mar
+¿Cuál es el emoji más usado del mundo? | 😂 (la cara llorando de risa)
+¿A quién le dicen "La Triple T"? | A Tini
+¿Quién canta "Waka Waka"? | Shakira
 ¿Qué princesa de Disney tiene el pelo larguísimo y mágico? | Rapunzel
-¿Cuántos planetas tiene el sistema solar? | 8
-¿Cuál es el planeta más grande del sistema solar? | Júpiter
-¿Cuál es el océano más grande del mundo? | Pacífico
-¿En qué país están las pirámides de Giza? | Egipto
-¿Cuál es la capital de Australia? | Canberra
-¿Qué idioma se habla en Brasil? | Portugués
-¿Cuál es el animal terrestre más rápido? | El guepardo (chita)
-¿Cuántos huesos tiene un adulto? | 206
-¿Cuántos lados tiene un hexágono? | 6
-¿Cuántas jugadoras tiene un equipo de fútbol en la cancha? | 11`,
+¿Cómo se llama la emoción naranja nueva de "Intensamente 2"? | Ansiedad
+¿Cuántas patas tiene una araña? | Ocho 🕷️`,
 cancion: `Tini – Cupido | 4k1fm6YNsg8 | 8 | 48
 Tini & María Becerra – Miénteme | mmRBXjVENDQ | 5 | 40
 María Becerra – Automático | H0Gk2wGNtIk | 5 | 45
@@ -84,13 +83,13 @@ viralesSab: `💃 Trend "Acelerada": coreo en grupo copiando el video paso por p
 🖤 Baile de Merlina / Wednesday (Bloody Mary – Lady Gaga)
 ☕ Trend de "Espresso" (Sabrina Carpenter)
 💘 Coreo de "Cupido" (Tini)`,
-circuito: `🏃 Zigzag entre botellas, ida y vuelta
-🪢 10 saltos de soga (o 10 saltos con palmas arriba)
-🥄 Llevar un limón en una cuchara hasta el cono (si se cae, vuelve a empezar la estación)
+circuito: `🌀 Dar 5 vueltas con la frente apoyada en un palo de escoba y correr mareada hasta el cono
+🐧 Caminar como pingüino con un globo entre las rodillas hasta la línea
+🥄 Llevar un limón en una cuchara agarrada con la boca (si se cae, vuelve a empezar)
+🍪 Pasar una galletita de la frente a la boca sin usar las manos
 🎯 Embocar 3 pelotitas en un balde desde 2 metros
-🎈 Llevar un globo entre las rodillas hasta la línea
-🥤 Armar una torre de 6 vasos y desarmarla
 🐸 Saltos de rana hasta la línea
+🥤 Armar una torre de 6 vasos y desarmarla
 💦 Llenar una botella con una esponja mojada en la pileta`
 };
 const WORDS = ['Messi', 'Taylor Swift', 'Shrek', 'Barbie', 'Harry Potter', 'Spider-Man', 'Elsa (Frozen)', 'Bad Bunny', 'Tini', 'Stitch', 'Merlina', 'Un Minion', 'Bob Esponja', 'Moana', 'Dibu Martínez', 'Shakira', 'Pikachu', 'La Sirenita', 'Un dinosaurio', 'Una influencer haciendo un unboxing', 'Alguien que pisó un Lego', 'Grabar un TikTok', 'Sacarse una selfie', 'Perder el colectivo', 'Cocinar una pizza', 'Un gato tirando cosas de la mesa', 'Hacer un asado', 'Una profe enojada', 'Bailar en una fiesta de 15', 'Dormirse en clase', 'Ir al dentista', 'Surfear', 'Un pingüino', 'Ser modelo en una pasarela', 'Tirarse a la pileta', 'Una guerra de espuma'];
@@ -115,17 +114,17 @@ conoce: {
     'Si la pregunta pide 3 cosas, tienen que acertar las 3.'],
   app: 'Arriba dice a quién le toca. Marcá 👍 o 👎 según lo que diga Luisana y tocá Siguiente.' },
 circuito_sab: {
-  leer: ['Llegó el circuito de coordinación. Se juega en parejas.',
-    'Es una posta: sale una de la pareja, hace todas las estaciones en orden, vuelve y le choca la mano a su compañera. Ahí sale la compañera y hace lo mismo.',
-    'El tiempo corre desde que sale la primera hasta que llega la segunda.',
+  leer: ['Llegó el circuito de coordinación. Se juega por equipos.',
+    'Es una posta: sale una del equipo, hace todas las estaciones en orden, vuelve y le choca la mano a la siguiente, que sale a hacer lo mismo.',
+    'El tiempo corre desde que sale la primera hasta que llega la última.',
     'Si se saltean una estación o hacen trampa, es falta y les suma 5 segundos.',
-    'Gana la pareja más rápida. Puntos para cada una: primer puesto 5, segundo 3, tercero 2.',
+    'Gana el equipo más rápido. Puntos para cada una: primer puesto 5, segundo 3, tercero 2.',
     'Ahora les muestro las estaciones.'],
-  app: 'Leé las estaciones en voz alta (están abajo). Tocá Largar cuando sale la primera y Llegó cuando termina la segunda. Cada falta: +5.',
-  need: 'Botellas, soga, cuchara y limón, pelotitas y balde, globos, vasos y una esponja (o lo que pidan las estaciones del video de Selva).' },
+  app: 'Leé las estaciones en voz alta (están abajo). Tocá Largar cuando sale la primera y Llegó cuando termina la última. Cada falta: +5.',
+  need: 'Palo de escoba, cono o botella de meta, globos, cuchara y limón, galletitas, pelotitas y balde, vasos y una esponja (o lo que pidan las estaciones del video de Selva).' },
 circuito_dom: {
-  leer: ['¡Revancha del circuito! Ahora juegan todos: chicas, chicos y papás, en parejas mezcladas.',
-    'Mismas reglas: es una posta. Sale uno, hace todas las estaciones, vuelve y le choca la mano a su compañero, que sale a hacer lo mismo.',
+  leer: ['¡Revancha del circuito! Ahora juegan todos: chicas, chicos y papás, en equipos mezclados.',
+    'Mismas reglas: es una posta. Sale uno, hace todas las estaciones, vuelve y le choca la mano al siguiente, que sale a hacer lo mismo.',
     'Saltearse una estación es falta y suma 5 segundos.',
     'Esta vez es para divertirse: no suma a la tabla de las chicas, pero el ranking del domingo queda para la historia. Papás, no se lesionen 😅.'],
   app: 'Igual que el sábado: Largar, Llegó y +5 por falta. El ranking se manda por WhatsApp con Compartir.' },
@@ -183,9 +182,9 @@ clasicos: { n: 'Ronda de clásicos', s: 'Clásicos', e: '🎲', help: 'Elegí un
 };
 const DAYS = [
 ['☀️ Sábado · mediodía', [['conoce', 'Para romper el hielo después de las empanadas']]],
-['🏊 Sábado · tarde', [['circuito@sab', 'Parejas de chicas, con cronómetro']]],
+['🏊 Sábado · tarde', [['circuito@sab', 'Equipos de chicas, con cronómetro']]],
 ['🌙 Sábado · noche', [['cancion', 'Por equipos, con el pulsador'], ['quiz', 'Preguntas rápidas, por turnos'], ['virales@sab', 'Ronda de chicas: bailes virales'], ['clasicos', 'Para la pijamada']]],
-['🍖 Domingo', [['virales@dom', 'Ronda con papás · jurado: Selva y Maxi'], ['circuito@dom', 'Parejas con chicos y papás'], ['espuma', '12 tarritos, juegan todos'], ['lb', 'Premiación final 🏆']]]
+['🍖 Domingo', [['virales@dom', 'Ronda con papás · jurado: Selva y Maxi'], ['circuito@dom', 'Equipos con chicos y papás'], ['espuma', '12 tarritos, juegan todos'], ['lb', 'Premiación final 🏆']]]
 ];
 const SCORED = ['conoce', 'circuito', 'cancion', 'quiz', 'virales', 'clasicos'];
 
@@ -206,6 +205,13 @@ function fresh() {
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.players ? s : null; } catch (e) { return null; } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* sin almacenamiento: sigue en memoria */ } }
 let S = load() || fresh();
+const CONTENIDO = 2;
+if ((S.contenido || 1) < CONTENIDO) {
+  const f = fresh();
+  for (const g of ['conoce', 'quiz']) if (!Object.keys(S.marks[g]).length) { S.lists[g] = f.lists[g]; S.idx[g] = 0; }
+  if (!Object.keys(S.race.sab).length && !Object.keys(S.race.dom).length) S.lists.circuito = f.lists.circuito;
+  S.contenido = CONTENIDO; save();
+}
 let view = 'home', reveal = false, word = '', T = null, sw = null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -347,7 +353,7 @@ function playerText(p) {
 function vHome() {
   const { t } = totals(); const lead = ranking(t)[0];
   let h = `<div class="card hero"><div class="glow">✨ CUMPLE 14 DE LUISANA ✨</div><div class="chips">${S.players.map(p => `<button class="chip" data-a="go" data-v="p:${esc(p)}">${esc(p)} · ${t[p]}</button>`).join('')}</div>${t[lead] ? `<p class="muted" style="margin:8px 0 0">Va ganando: <b>${esc(lead)}</b> 👑</p>` : ''}</div>`;
-  h += `<div class="row"><button class="btn alt" data-a="go" data-v="teams">👥 Equipos${S.teams.length ? ' (' + S.teams.length + ')' : ''}</button><button class="btn alt" data-a="go" data-v="lb">🏆 Tabla</button></div>`;
+  h += `<div class="row"><button class="btn alt" data-a="go" data-v="lb">🏆 Tabla</button></div>`;
   DAYS.forEach(([d, items]) => {
     h += `<div class="day">${d}</div>`;
     items.forEach(([gv, sub]) => { const g = gv.split('@')[0];
@@ -376,10 +382,10 @@ function vMarks(g) {
 }
 
 function vCancion() {
-  const L = S.lists.cancion; if (!S.teams.length) return helpBox('cancion', true) + needTeams();
+  const L = S.lists.cancion; if (!S.teams.length) return helpBox('cancion', true) + teamBuilder('cancion');
   if (!L.length) return `<div class="card">No hay temas.</div>` + footer('cancion', 'Cargar temas');
   const i = S.idx.cancion = Math.min(S.idx.cancion || 0, L.length - 1), s = L[i], m = S.marks.cancion[i] || {}, sc = gameScores('cancion');
-  let h = helpBox('cancion', isFresh('cancion')) + `<div class="card"><div class="counter"><span>Tema ${i + 1} de ${L.length}</span><button class="btn ghost" style="min-height:36px;padding:4px 10px;font-size:14px" data-a="peek">👁 Ver/tapar video</button></div>
+  let h = helpBox('cancion', isFresh('cancion')) + teamBuilder('cancion') + `<div class="card"><div class="counter"><span>Tema ${i + 1} de ${L.length}</span><button class="btn ghost" style="min-height:36px;padding:4px 10px;font-size:14px" data-a="peek">👁 Ver/tapar video</button></div>
   <div class="q">🎵 ${esc(s.q)}</div><p class="st" id="ytst">${esc(ytMsg)}</p></div>`;
   h += timerBox(`<button class="btn big" data-a="play">▶ 10 s</button><button class="btn alt big" data-a="answer">🎤 5 s</button><button class="btn alt big" data-a="chorus">🎶 Estribillo</button><button class="btn big" data-a="full" style="flex-basis:100%">🔊 Que siga sonando</button>`);
   h += `<div class="card"><h2>¿Qué equipo apretó?</h2>${S.teams.map((t, k) => `<div class="pl"><div class="n">${dot(k)}${teamName(k)}<small>${t.map(esc).join(', ')}</small></div><button class="mk ok ${m[k] && m[k].r === 'ok' ? 'on' : ''}" data-a="tmark" data-v="ok" data-p="${k}">✅</button><button class="mk no ${m[k] && m[k].r === 'no' ? 'on' : ''}" data-a="tmark" data-v="no" data-p="${k}">❌</button></div>`).join('')}</div>`;
@@ -393,21 +399,48 @@ const pdot = k => `<span class="dot" style="color:${COL[k % COL.length]}"></span
 const shuffle = a => a.slice().sort(() => Math.random() - .5);
 function chunk2(a) { const out = []; for (let i = 0; i + 1 < a.length; i += 2) out.push([a[i], a[i + 1]]); return { out, left: a.length % 2 ? a[a.length - 1] : null }; }
 
+const SLOTS = {
+  cancion: { get: () => S.teams, set: v => { S.teams = v; }, mix: false, sizes: [2, 3], name: k => 'Equipo ' + TEAM[k % TEAM.length].n, col: k => TEAM[k % TEAM.length].c, busy: () => false, reset() {} },
+  circ_sab: { get: () => S.pairs.sab, set: v => { S.pairs.sab = v; }, mix: false, sizes: [2, 3], name: k => 'Equipo ' + (k + 1), col: k => COL[k % COL.length], busy: () => Object.keys(S.race.sab).length, reset() { S.race.sab = {}; } },
+  circ_dom: { get: () => S.pairs.dom, set: v => { S.pairs.dom = v; }, mix: true, sizes: [2, 3, 4], name: k => 'Equipo ' + (k + 1), col: k => COL[k % COL.length], busy: () => Object.keys(S.race.dom).length, reset() { S.race.dom = {}; } },
+  vir_sab: { get: () => S.vt.sab, set: v => { S.vt.sab = v; }, mix: false, sizes: [2, 3], name: k => 'Grupo ' + (k + 1), col: k => COL[k % COL.length], busy: () => Object.keys(S.jury.sab).length, reset() { S.jury.sab = {}; assignVirales('sab'); } },
+  vir_dom: { get: () => S.vt.dom, set: v => { S.vt.dom = v; }, mix: true, sizes: [2, 3, 4], name: k => 'Grupo ' + (k + 1), col: k => COL[k % COL.length], busy: () => Object.keys(S.jury.dom).length, reset() { S.jury.dom = {}; assignVirales('dom'); } }
+};
+function assignVirales(m) { const vi = shuffle([...VL(m).keys()]); S.viral[m] = {}; S.vt[m].forEach((_, k) => { S.viral[m][k] = vi[k % vi.length] ?? 0; }); }
+function makeGroups(slot, size) {
+  const c = SLOTS[slot], G = shuffle(S.players), H = c.mix ? shuffle(S.guests) : [];
+  const n = Math.max(1, Math.round((G.length + H.length) / size)), g = [...Array(n)].map(() => []);
+  G.forEach((x, i) => g[i % n].push(x)); H.forEach((x, i) => g[(i + G.length) % n].push(x));
+  return g;
+}
+let pick = null;
+function teamBuilder(slot) {
+  const c = SLOTS[slot], G = c.get(), key = 'tb_' + slot;
+  if (!(key in rulesOpen)) rulesOpen[key] = !G.length;
+  let h = `<details class="card" data-k="${key}"${rulesOpen[key] ? ' open' : ''}><summary>👥 Equipos${G.length ? ' · ' + G.map(t => t.length).join(' / ') : ' (sin armar)'}</summary>`;
+  if (c.mix && !S.guests.length) h += `<p class="muted">Todavía no cargaste a los chicos y papás del domingo en ⚙️ Ajustes.</p>`;
+  h += `<p class="muted">Armar al azar equipos de:</p><div class="row">${c.sizes.map(n => `<button class="btn alt" data-a="mkg" data-v="${slot}|${n}">de ${n}</button>`).join('')}</div>`;
+  G.forEach((t, k) => {
+    const here = pick && pick.slot === slot && !t.includes(pick.p);
+    h += `<div class="pl"><div class="n"><span class="dot" style="color:${c.col(k)}"></span>${c.name(k)}<div class="chips" style="justify-content:flex-start;margin-top:6px">${t.map(p => `<button class="chip${pick && pick.slot === slot && pick.p === p ? ' sel' : ''}" data-a="pick" data-v="${slot}|${esc(p)}">${esc(p)}</button>`).join('')}</div></div>${here ? `<button class="btn alt" data-a="moveto" data-v="${slot}|${k}">⬅ Pasar acá</button>` : ''}</div>`;
+  });
+  if (G.length) h += `<p class="muted">✏️ Para cambiar a alguien de equipo: tocá su nombre y después "Pasar acá" en el otro equipo.</p><button class="btn wa full" data-a="shareG" data-v="${slot}">📲 Mandar equipos por WhatsApp</button>`;
+  return h + `</details>`;
+}
+
 function vCircuito() {
   const m = S.cmode, pairs = S.pairs[m], R = S.race[m], rank = raceRank(m);
   let h = helpBox('circuito_' + m, !pairs.length);
   h += `<div class="row" style="margin-bottom:12px"><button class="btn ${m === 'sab' ? '' : 'ghost'}" data-a="cmode" data-v="sab">☀️ Sábado · chicas</button><button class="btn ${m === 'dom' ? '' : 'ghost'}" data-a="cmode" data-v="dom">🍖 Domingo · todos</button></div>`;
   h += `<details class="card"><summary>📍 Estaciones</summary>${S.lists.circuito.map((x, i) => `<p>${i + 1}. ${esc(x.q)}</p>`).join('')}<button class="btn ghost full" data-a="go" data-v="edit:circuito">✏️ Cambiar estaciones (las del video de Selva)</button></details>`;
-  h += `<div class="card timer"><div class="tnum" id="swn">${sw ? '' : '0:00.0'}</div><div class="tlab">${sw ? 'Corre: Pareja ' + (sw.k + 1) + (sw.m !== m ? ' (' + (sw.m === 'sab' ? 'sábado' : 'domingo') + ')' : '') : 'Cronómetro'}</div></div>`;
-  if (!pairs.length) {
-    h += `<div class="card"><p>${m === 'sab' ? 'Parejas de chicas al azar. Suman puntos a la tabla.' : 'Parejas al azar mezclando chicas con chicos y papás (cargalos en ⚙️ Ajustes). No suman a la tabla de las chicas.'}</p><button class="btn full" data-a="mkpairs">🔀 Armar parejas</button></div>`;
-    return h;
-  }
-  h += `<div class="card"><h2>Parejas</h2>${pairs.map((t, k) => { const x = R[k] || {}; const run = sw && sw.m === m && sw.k === k; const pos = rank.indexOf(String(k));
+  h += `<div class="card timer"><div class="tnum" id="swn">${sw ? '' : '0:00.0'}</div><div class="tlab">${sw ? 'Corre: Equipo ' + (sw.k + 1) + (sw.m !== m ? ' (' + (sw.m === 'sab' ? 'sábado' : 'domingo') + ')' : '') : 'Cronómetro'}</div></div>`;
+  h += teamBuilder('circ_' + m);
+  if (!pairs.length) return h;
+  h += `<div class="card"><h2>Cronometrar</h2>${pairs.map((t, k) => { const x = R[k] || {}; const run = sw && sw.m === m && sw.k === k; const pos = rank.indexOf(String(k));
     const info = x.ms != null ? fmtMs(raceTotal(m, k)) + (x.pen ? ` (${x.pen} falta${x.pen > 1 ? 's' : ''})` : '') + (pos >= 0 ? ` · ${medal(pos)}${m === 'sab' ? ' +' + ([5, 3, 2, 1][pos] || 0) : ''}` : '') : (x.pen ? x.pen + ' falta(s)' : '');
-    return `<div class="pl"><div class="n">${pdot(k)}${t.map(esc).join(' + ')}<small>${info || 'Pareja ' + (k + 1)}</small></div>
+    return `<div class="pl"><div class="n">${pdot(k)}${t.map(esc).join(' + ')}<small>${info || 'Equipo ' + (k + 1)}</small></div>
     ${run ? `<button class="btn" data-a="swstop">■ Llegó</button>` : `<button class="btn alt" data-a="swgo" data-v="${k}" ${sw ? 'disabled' : ''}>▶ Largar</button>`}<button class="mk sm" data-a="pen" data-v="${k}" title="Falta +5 s">+5</button><button class="mk sm" data-a="raceclr" data-v="${k}" title="Borrar tiempo">↺</button></div>`; }).join('')}</div>`;
-  h += `<div class="row"><button class="btn ghost" data-a="shareRace">📲 Compartir</button><button class="btn ghost" data-a="mkpairs">🔀 Rearmar parejas</button></div>`;
+  h += `<div class="row"><button class="btn ghost" data-a="shareRace">📲 Compartir</button></div>`;
   return h;
 }
 const fmtMs = ms => { const s = ms / 1000; return Math.floor(s / 60) + ':' + (s % 60).toFixed(1).padStart(4, '0'); };
@@ -418,8 +451,7 @@ function vVirales() {
   const m = S.vmode, V = VL(m), G = S.vt[m];
   let h = helpBox('virales_' + m, !G.length);
   h += `<div class="row" style="margin-bottom:12px"><button class="btn ${m === 'sab' ? '' : 'ghost'}" data-a="vmode" data-v="sab">✨ Sábado · chicas</button><button class="btn ${m === 'dom' ? '' : 'ghost'}" data-a="vmode" data-v="dom">🍖 Domingo · papás</button></div>`;
-  if (m === 'dom' && !S.guests.length) h += `<div class="card"><p class="muted">Todavía no cargaste a los chicos y papás del domingo.</p><button class="btn ghost full" data-a="go" data-v="ajustes">⚙️ Cargar invitados</button></div>`;
-  h += `<div class="card"><h2>🔀 Armar grupos ${m === 'sab' ? 'de chicas' : 'mezclados'}</h2><div class="row">${(m === 'sab' ? [2, 3] : [2, 3, 4]).map(n => `<button class="btn alt" data-a="mkvteams" data-v="${n}">${n} grupos</button>`).join('')}</div></div>`;
+  h += teamBuilder('vir_' + m);
   if (!G.length) return h + footer('virales', 'Editar virales de esta ronda');
   h += timerBox(`<button class="btn" data-a="timer" data-v="300" data-l="Ensayando… ⏳">5 min</button><button class="btn" data-a="timer" data-v="600" data-l="Ensayando… ⏳">10 min</button>`);
   G.forEach((t, k) => {
@@ -465,7 +497,7 @@ function vAjustes() {
 <div class="card"><h2>👨‍👩‍👧 Invitados del domingo</h2><p class="muted">Chicos y papás, uno por línea. Juegan el circuito del domingo y los virales, pero no suman a la tabla.</p><textarea id="gu" style="min-height:200px">${esc(S.guests.join('\n'))}</textarea></div>
 <button class="btn full" data-a="savePlayers">Guardar</button>
 <div class="card mt"><h2>🧹 Reiniciar</h2><p class="muted">"Borrar puntajes" deja preguntas, temas, equipos y nombres como están.</p><div class="row"><button class="btn ghost" data-a="resetScores">Borrar puntajes</button><button class="btn ghost" data-a="resetAll">Todo a cero</button></div></div>
-<p class="muted">Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 16</p>`;
+<p class="muted">Todo queda guardado en este celular y anda sin internet. Solo YouTube y WhatsApp necesitan señal.<br>Versión 17</p>`;
 }
 
 function vEdit(g) {
@@ -531,6 +563,18 @@ const A = {
   shareTeams() { shareText('👥 EQUIPOS · Cumple 14 de Luisana\n\n' + S.teams.map((t, k) => `${['🩷', '💚', '💙', '💛'][k]} ${teamName(k)}: ${t.join(', ')}`).join('\n')); },
   cmode(v) { S.cmode = v; save(); render(); },
   vmode(v) { S.vmode = v; save(); render(); },
+  mkg(v) {
+    const [slot, n] = v.split('|'), c = SLOTS[slot];
+    if (c.busy() && !confirm('Se borran los tiempos o notas ya cargados de este juego. ¿Rearmar los equipos?')) return;
+    pick = null; c.set(makeGroups(slot, Number(n))); c.reset(); rulesOpen['tb_' + slot] = true; save(); render();
+  },
+  pick(v) { const i = v.indexOf('|'), slot = v.slice(0, i), p = v.slice(i + 1); pick = pick && pick.slot === slot && pick.p === p ? null : { slot, p }; render(); },
+  moveto(v) {
+    const [slot, k] = v.split('|'), c = SLOTS[slot], G = c.get(), from = G.find(t => t.includes(pick.p));
+    if (from.length === 1) { toast('Ese equipo quedaría vacío'); return; }
+    from.splice(from.indexOf(pick.p), 1); G[Number(k)].push(pick.p); toast(pick.p + ' pasó a ' + c.name(Number(k))); pick = null; save(); render();
+  },
+  shareG(slot) { const c = SLOTS[slot]; shareText('👥 EQUIPOS · Cumple 14 de Luisana\n\n' + c.get().map((t, k) => `${c.name(k)}: ${t.join(', ')}`).join('\n')); },
   mkpairs() {
     const m = S.cmode; if (sw && sw.m === m) return;
     if (Object.keys(S.race[m]).length && !confirm('Se borran los tiempos de este circuito. ¿Rearmar?')) return;
@@ -559,8 +603,8 @@ const A = {
     sw = { m, k, t0: Date.now(), iv: setInterval(swTick, 100) }; beep(520, .2); render();
   },
   swstop() { if (!sw) return; const ms = Date.now() - sw.t0; clearInterval(sw.iv); S.race[sw.m][sw.k].ms = ms; save(); sw = null; beep(990, .4); render(); },
-  pen(k) { const m = S.cmode; const x = S.race[m][k] || (S.race[m][k] = { ms: null, pen: 0, who: S.pairs[m][k].slice() }); x.pen = (x.pen || 0) + 1; save(); toast(`Falta para la pareja ${Number(k) + 1} (+5 s)`); render(); },
-  raceclr(k) { const m = S.cmode; if (sw && sw.m === m && sw.k === Number(k)) return; if (S.race[m][k] && S.race[m][k].ms != null && !confirm('¿Borrar el tiempo de esta pareja?')) return; delete S.race[m][k]; save(); render(); },
+  pen(k) { const m = S.cmode; const x = S.race[m][k] || (S.race[m][k] = { ms: null, pen: 0, who: S.pairs[m][k].slice() }); x.pen = (x.pen || 0) + 1; save(); toast(`Falta para el equipo ${Number(k) + 1} (+5 s)`); render(); },
+  raceclr(k) { const m = S.cmode; if (sw && sw.m === m && sw.k === Number(k)) return; if (S.race[m][k] && S.race[m][k].ms != null && !confirm('¿Borrar el tiempo de este equipo?')) return; delete S.race[m][k]; save(); render(); },
   savePlayers() {
     const lines = id => [...new Set($(id).value.split('\n').map(x => x.trim()).filter(Boolean))];
     const p = lines('pl'); if (!p.length) return; S.players = p; S.guests = lines('gu').filter(x => !p.includes(x)); save(); toast('Guardado ✔'); go('home');

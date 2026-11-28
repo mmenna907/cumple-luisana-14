@@ -80,3 +80,4 @@ h2{font-size:18px;margin:2px 0 10px}
 .read li,.readp{font-size:18px;line-height:1.5;margin:0 0 10px;color:#fff}
 .lnk{background:none;border:0;color:var(--cyan);font:inherit;font-weight:700;padding:4px 0;text-align:left}
 button.chip{background:transparent;font:inherit;font-size:14px;font-weight:700}
+.chip.sel{background:var(--cyan);color:#0a0612}
